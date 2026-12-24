@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
+import { HashRouter, Route, Routes, Navigate } from 'react-router-dom';
 import { TripProvider } from './context/TripContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
@@ -16,7 +16,7 @@ import { ContactPage } from './pages/ContactPage';
 export function App() {
   return (
     <TripProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -32,7 +32,7 @@ export function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>
-      </BrowserRouter>
+      </HashRouter>
     </TripProvider>
   );
 }

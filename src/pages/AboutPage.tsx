@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
         >
           <div style={{ position: 'relative', minHeight: 340 }}>
             <img
-              src="/images/heritage-stay.jpg"
+              src="./images/heritage-stay.jpg"
               alt="Peaceful South Indian heritage courtyard"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />

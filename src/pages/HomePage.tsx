@@ -45,7 +45,7 @@ export const HomePage: React.FC = () => {
         }}
       >
         <img
-          src="/images/hero-banner.jpg"
+          src="./images/hero-banner.jpg"
           alt="Sunrise over ancient South Indian Chola temples in Tamil Nadu"
           style={{
             position: 'absolute',
@@ -349,7 +349,7 @@ export const HomePage: React.FC = () => {
           >
             <div style={{ position: 'relative', minHeight: 320 }}>
               <img
-                src="/images/temple-corridor.jpg"
+                src="./images/temple-corridor.jpg"
                 alt="Carved granite corridor in a South Indian temple"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
