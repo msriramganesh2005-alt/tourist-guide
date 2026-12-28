@@ -19,6 +19,11 @@ import { TEMPLES } from '../data/temples';
 import { EXPERIENCE_CATEGORIES, EXPERIENCES, PHOTO_GALLERY } from '../data/experiences';
 import { TempleCard } from '../components/TempleCard';
 import { PhotoGallery } from '../components/PhotoGallery';
+import {
+  BestTimeByMonth,
+  FamousFoodsSection,
+  TravellerFAQ,
+} from '../components/TravelGuideSections';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -399,6 +404,63 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ================= BEST TIME BY MONTH ================= */}
+      <section className="section">
+        <div className="container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 26 }}>
+            <div>
+              <span className="eyebrow">Seasonal Planning</span>
+              <h2 className="section-title" style={{ marginTop: 12 }}>
+                Best Time to Visit — Month by Month
+              </h2>
+              <p className="section-subtitle" style={{ marginTop: 6 }}>
+                Tap any month to view typical weather, comfort level, and signature festivals across Tamil Nadu.
+              </p>
+            </div>
+            <Link to="/guide" className="btn btn-outline">
+              Full Travel Guide <ArrowRight size={15} />
+            </Link>
+          </div>
+          <BestTimeByMonth />
+        </div>
+      </section>
+
+      {/* ================= FAMOUS REGIONAL FOODS ================= */}
+      <section className="section bg-sand">
+        <div className="container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
+            <div>
+              <span className="eyebrow eyebrow-gold">Taste Southern India</span>
+              <h2 className="section-title" style={{ marginTop: 12 }}>
+                Famous Foods to Try in Every City
+              </h2>
+              <p className="section-subtitle" style={{ marginTop: 6 }}>
+                Switch between cities to explore iconic local dishes, spice levels, and dietary notes for international visitors.
+              </p>
+            </div>
+          </div>
+          <FamousFoodsSection showTabs />
+        </div>
+      </section>
+
+      {/* ================= FOREIGN-TRAVELLER FAQ ================= */}
+      <section className="section">
+        <div className="container" style={{ maxWidth: 980 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
+            <div>
+              <span className="eyebrow">Good to Know Before You Go</span>
+              <h2 className="section-title" style={{ marginTop: 12 }}>
+                Foreign-Traveller Essentials &amp; FAQ
+              </h2>
+            </div>
+            <Link to="/guide" className="btn btn-outline btn-sm">
+              See All FAQs <ArrowRight size={14} />
+            </Link>
+          </div>
+          <TravellerFAQ compact />
         </div>
       </section>
 

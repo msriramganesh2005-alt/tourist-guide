@@ -8,12 +8,14 @@ import {
   Menu,
   Plane,
   CalendarCheck,
+  BookOpen,
   X,
 } from 'lucide-react';
 import { useTrip } from '../context/TripContext';
 import type { CurrencyCode } from '../types';
 
 const GUIDE_LINKS = [
+  { to: '/guide', label: 'Weather, Food & FAQ Guide', desc: 'Best months, dishes & tips', icon: BookOpen },
   { to: '/visa', label: 'India e-Visa Guide', desc: 'Step-by-step entry checklist', icon: FileCheck2 },
   { to: '/map', label: 'Interactive Route Map', desc: 'Google Maps & 40 km sights', icon: MapPin },
   { to: '/flights', label: 'Flight Discovery', desc: 'Global hubs into MAA & TRZ', icon: Plane },
@@ -172,6 +174,7 @@ export const Header: React.FC = () => {
                 { to: '/', label: 'Home' },
                 { to: '/destinations', label: 'Destinations' },
                 { to: '/experiences', label: 'Experiences' },
+                { to: '/guide', label: 'Travel Guide — Weather, Food & FAQ' },
                 { to: '/visa', label: 'Travel Guide — India e-Visa' },
                 { to: '/map', label: 'Travel Guide — Route Map' },
                 { to: '/flights', label: 'Travel Guide — Flight Discovery' },

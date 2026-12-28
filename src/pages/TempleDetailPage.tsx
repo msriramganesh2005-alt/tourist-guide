@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { getTempleById, TEMPLES } from '../data/temples';
 import { EXPERIENCES } from '../data/experiences';
+import { FamousFoodsSection } from '../components/TravelGuideSections';
 import { useTrip } from '../context/TripContext';
 import { buildWhatsAppUrl } from '../config/owner';
 import { downloadTravelReceipt, generateReceiptId } from '../utils/receipt';
@@ -413,6 +414,22 @@ export const TempleDetailPage: React.FC = () => {
               );
             })}
           </div>
+        </section>
+
+        {/* Famous Local Foods to Try in This City */}
+        <section style={{ marginTop: 68 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
+            <div>
+              <span className="eyebrow eyebrow-gold">Local Culinary Heritage</span>
+              <h2 className="section-title" style={{ marginTop: 10, fontSize: 32 }}>
+                Famous Foods to Try in {temple.city.split(' ')[0]}
+              </h2>
+            </div>
+            <Link to="/guide" className="btn btn-outline btn-sm">
+              All Regional Dishes <ArrowRight size={14} />
+            </Link>
+          </div>
+          <FamousFoodsSection cityId={temple.id} />
         </section>
 
         {/* Recommended Experiences */}

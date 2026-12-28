@@ -8,6 +8,7 @@ import { TempleDetailPage } from './pages/TempleDetailPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
 import { ExperienceDetailPage } from './pages/ExperienceDetailPage';
 import { FlightsPage } from './pages/FlightsPage';
+import { GuidePage } from './pages/GuidePage';
 import { VisaPage } from './pages/VisaPage';
 import { PlannerPage } from './pages/PlannerPage';
 import { MapPage } from './pages/MapPage';
@@ -30,6 +31,7 @@ export function App() {
             <Route path="/experiences" element={<ExperiencesPage />} />
             <Route path="/experiences/:slug" element={<ExperienceDetailPage />} />
             <Route path="/flights" element={<FlightsPage />} />
+            <Route path="/guide" element={<GuidePage />} />
             <Route path="/visa" element={<VisaPage />} />
             <Route path="/planner" element={<PlannerPage />} />
             <Route path="/map" element={<MapPage />} />
