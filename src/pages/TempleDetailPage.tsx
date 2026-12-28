@@ -15,16 +15,50 @@ import {
   Shirt,
   ArrowRight,
   BookOpen,
+  MessageCircle,
+  Download,
 } from 'lucide-react';
 import { getTempleById, TEMPLES } from '../data/temples';
 import { EXPERIENCES } from '../data/experiences';
 import { useTrip } from '../context/TripContext';
+import { buildWhatsAppUrl } from '../config/owner';
+import { downloadTravelReceipt, generateReceiptId } from '../utils/receipt';
 import { buildGoogleMapsEmbedUrl, buildGoogleMapsSearchUrl } from '../services/travelApi';
 
 export const TempleDetailPage: React.FC = () => {
   const { templeId } = useParams<{ templeId: string }>();
   const temple = getTempleById(templeId ?? 'tiruvannamalai') ?? TEMPLES[0];
-  const { plan, toggleTemple, toggleSpot, formatPrice } = useTrip();
+  const { plan, currency, toggleTemple, toggleSpot, formatPrice, showToast } = useTrip();
+
+  const quickWhatsAppText = `Hello! I would like to book/enquire about visiting ${temple.name} (${temple.city}, Tamil Nadu). Ideal duration: ~${temple.recommendedDays} days. Travellers: ${plan.travelers}.`;
+
+  const quickDownloadReceipt = () => {
+    const refId = generateReceiptId();
+    downloadTravelReceipt({
+      referenceId: refId,
+      issuedAt: new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
+      customerName: 'Guest Traveller',
+      customerEmail: '',
+      customerCountry: 'International Guest',
+      customerPhone: '',
+      destination: `${temple.city} — ${temple.name}`,
+      experienceType: 'Cultural & Heritage',
+      travelers: plan.travelers,
+      travelPeriod: plan.travelDate || 'Flexible',
+      estimatedDays: temple.recommendedDays,
+      currency,
+      estimatedTotalFormatted: formatPrice(temple.guideFeePerDayINR * Math.ceil(temple.recommendedDays)),
+      perPersonFormatted: formatPrice(
+        Math.round((temple.guideFeePerDayINR * Math.ceil(temple.recommendedDays)) / Math.max(1, plan.travelers))
+      ),
+      destinationsList: [`${temple.city} — ${temple.name}`],
+      spotsList: temple.nearbySpots
+        .filter((s) => plan.spotIds.includes(s.id))
+        .map((s) => `${s.name} (${s.distanceKm} km)`),
+      experiencesList: [],
+    });
+    showToast(`Receipt ${refId} downloaded!`);
+  };
 
   const isAdded = plan.templeIds.includes(temple.id);
   const relatedExperiences = EXPERIENCES.filter(
@@ -274,9 +308,28 @@ export const TempleDetailPage: React.FC = () => {
               <div style={{ fontSize: 12.5, color: '#5E4826', background: '#F6EFE3', padding: '12px 14px', borderRadius: 8, marginBottom: 14 }}>
                 <strong>Private Cultural Guide:</strong> Approx. {formatPrice(temple.guideFeePerDayINR)} / day (English-speaking specialists available)
               </div>
-              <Link to="/contact" className="btn btn-primary" style={{ width: '100%' }}>
-                Enquire for {temple.city.split(' ')[0]}
-              </Link>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+                <a
+                  href={buildWhatsAppUrl(quickWhatsAppText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                  style={{ width: '100%', background: '#1F7A4D', color: '#FFFFFF', border: '1px solid #1F7A4D' }}
+                >
+                  <MessageCircle size={15} /> Book via WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={quickDownloadReceipt}
+                  className="btn btn-gold"
+                  style={{ width: '100%' }}
+                >
+                  <Download size={15} /> Download Receipt
+                </button>
+                <Link to="/contact" className="btn btn-primary" style={{ width: '100%' }}>
+                  Enquire for {temple.city.split(' ')[0]}
+                </Link>
+              </div>
             </div>
 
             <div className="card" style={{ overflow: 'hidden' }}>

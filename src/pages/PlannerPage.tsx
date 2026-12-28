@@ -12,11 +12,15 @@ import {
   Printer,
   ArrowRight,
   Compass,
+  Download,
+  MessageCircle,
 } from 'lucide-react';
 import { TEMPLES } from '../data/temples';
 import { EXPERIENCES } from '../data/experiences';
 import { FLIGHTS, getFlightById } from '../data/flights';
 import { CONCIERGE_SERVICE_CONFIG, useTrip } from '../context/TripContext';
+import { buildWhatsAppUrl } from '../config/owner';
+import { downloadTravelReceipt, generateReceiptId } from '../utils/receipt';
 import { buildGoogleMapsDirectionsUrl } from '../services/travelApi';
 
 export const PlannerPage: React.FC = () => {
@@ -31,7 +35,39 @@ export const PlannerPage: React.FC = () => {
     updatePlan,
     resetPlan,
     formatPrice,
+    buildEnquirySummary,
+    currency,
+    showToast,
   } = useTrip();
+
+  const handleDownloadPlannerReceipt = () => {
+    const refId = generateReceiptId();
+    downloadTravelReceipt({
+      referenceId: refId,
+      issuedAt: new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
+      customerName: 'Guest Traveller',
+      customerEmail: '',
+      customerCountry: 'International Guest',
+      customerPhone: '',
+      destination:
+        plan.templeIds.length > 0
+          ? TEMPLES.filter((t) => plan.templeIds.includes(t.id)).map((t) => t.city).join(', ')
+          : 'Custom Tamil Nadu Itinerary',
+      experienceType: `${plan.pace} Pace Touring`,
+      travelers: plan.travelers,
+      travelPeriod: plan.travelDate || 'Flexible',
+      estimatedDays: budget.estimatedDays,
+      currency,
+      estimatedTotalFormatted: formatPrice(budget.grandTotalINR),
+      perPersonFormatted: formatPrice(budget.perPersonTotalINR),
+      destinationsList: TEMPLES.filter((t) => plan.templeIds.includes(t.id)).map((t) => `${t.city} — ${t.name}`),
+      spotsList: TEMPLES.flatMap((t) =>
+        t.nearbySpots.filter((s) => plan.spotIds.includes(s.id)).map((s) => `${s.name} (${s.distanceKm} km)`)
+      ),
+      experiencesList: EXPERIENCES.filter((e) => plan.experienceIds.includes(e.id)).map((e) => e.title),
+    });
+    showToast(`Receipt ${refId} downloaded! Open it to print or save as PDF.`);
+  };
 
   const flightServiceEnabled = plan.conciergeServices.flightBookingManaged;
   const selectedFlight = flightServiceEnabled
@@ -493,8 +529,25 @@ export const PlannerPage: React.FC = () => {
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 22 }}>
+                <a
+                  href={buildWhatsAppUrl(buildEnquirySummary())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                  style={{ width: '100%', background: '#1F7A4D', color: '#FFFFFF', border: '1px solid #1F7A4D' }}
+                >
+                  <MessageCircle size={15} /> Send Booking on WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={handleDownloadPlannerReceipt}
+                  className="btn btn-gold"
+                  style={{ width: '100%' }}
+                >
+                  <Download size={15} /> Download Receipt
+                </button>
                 <Link to="/contact" className="btn btn-primary" style={{ width: '100%' }}>
-                  Send Travel Enquiry <ArrowRight size={15} />
+                  Complete Guest Details <ArrowRight size={15} />
                 </Link>
                 <Link to="/visa" className="btn btn-outline" style={{ width: '100%' }}>
                   <FileCheck2 size={15} /> India e-Visa Guide

@@ -12,17 +12,20 @@ import {
   Globe,
   ShieldCheck,
   AlertCircle,
+  Download,
 } from 'lucide-react';
 import { TEMPLES } from '../data/temples';
-import { EXPERIENCE_CATEGORIES } from '../data/experiences';
+import { EXPERIENCE_CATEGORIES, EXPERIENCES } from '../data/experiences';
 import { WORLD_COUNTRIES } from '../data/flights';
 import { useTrip } from '../context/TripContext';
+import { OWNER_CONFIG, buildWhatsAppUrl } from '../config/owner';
+import { downloadTravelReceipt, generateReceiptId } from '../utils/receipt';
 import { submitTravelEnquiry, type EnquiryResult } from '../services/travelApi';
 
 export const ContactPage: React.FC = () => {
   const location = useLocation();
   const passedExperience = (location.state as { experience?: string } | null)?.experience;
-  const { plan, budget, buildEnquirySummary, showToast } = useTrip();
+  const { plan, budget, currency, formatPrice, buildEnquirySummary, showToast } = useTrip();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -37,13 +40,15 @@ export const ContactPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<EnquiryResult | null>(null);
+  const [receiptRef, setReceiptRef] = useState<string>(() => generateReceiptId());
 
-  const itinerarySummary = useMemo(() => buildEnquirySummary(), [plan, budget]);
+  const itinerarySummary = useMemo(() => buildEnquirySummary(), [plan, budget, currency]);
+  const activeRef = result?.ref || receiptRef;
 
   const fullFormattedText = useMemo(
     () =>
       [
-        'DISCOVER TAMIL NADU — TRAVEL ENQUIRY',
+        `DISCOVER TAMIL NADU — BOOKING REQUEST (${activeRef})`,
         `Name: ${fullName || '-'}`,
         `Email: ${email || '-'}`,
         `Country: ${country}`,
@@ -55,8 +60,40 @@ export const ContactPage: React.FC = () => {
         message ? `\nAdditional Message:\n${message}` : '',
         '\n---\n' + itinerarySummary,
       ].join('\n'),
-    [fullName, email, country, phone, destination, experienceType, travelers, travelPeriod, message, itinerarySummary]
+    [activeRef, fullName, email, country, phone, destination, experienceType, travelers, travelPeriod, message, itinerarySummary]
   );
+
+  const triggerDownloadReceipt = (refId = activeRef) => {
+    const destNames = TEMPLES.filter((t) => plan.templeIds.includes(t.id)).map((t) => `${t.city} — ${t.name}`);
+    const spotNames = TEMPLES.flatMap((t) =>
+      t.nearbySpots.filter((s) => plan.spotIds.includes(s.id)).map((s) => `${s.name} (${s.distanceKm} km)`)
+    );
+    const expNames = EXPERIENCES.filter((e) => plan.experienceIds.includes(e.id)).map((e) => e.title);
+
+    downloadTravelReceipt({
+      referenceId: refId,
+      issuedAt: new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
+      customerName: fullName.trim() || 'Valued Guest',
+      customerEmail: email.trim(),
+      customerCountry: country,
+      customerPhone: phone.trim(),
+      destination,
+      experienceType,
+      travelers,
+      travelPeriod: travelPeriod || 'Flexible',
+      estimatedDays: budget.estimatedDays,
+      currency,
+      estimatedTotalFormatted: formatPrice(budget.grandTotalINR),
+      perPersonFormatted: formatPrice(budget.perPersonTotalINR),
+      destinationsList: destNames,
+      spotsList: spotNames,
+      experiencesList: expNames,
+      message: message.trim(),
+    });
+    showToast(`Receipt ${refId} downloaded! Open it to print or save as PDF.`);
+  };
+
+  const whatsappHref = useMemo(() => buildWhatsAppUrl(fullFormattedText), [fullFormattedText]);
 
   const handleCopy = async () => {
     try {
@@ -94,12 +131,10 @@ export const ContactPage: React.FC = () => {
         message: message.trim(),
         itinerarySummary,
       });
+      const newRef = res.ref || receiptRef;
+      setReceiptRef(newRef);
       setResult(res);
-      showToast(
-        res.mode === 'backend-api'
-          ? 'Enquiry submitted successfully!'
-          : 'Enquiry summary prepared for direct sending.'
-      );
+      showToast('Booking request ready! Tap WhatsApp to notify the owner & download your receipt.');
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -187,14 +222,30 @@ export const ContactPage: React.FC = () => {
                 </pre>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                    style={{ background: '#1F7A4D', color: '#FFFFFF', border: '1px solid #1F7A4D' }}
+                  >
+                    <MessageCircle size={16} /> Send to Owner on WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-gold"
+                    onClick={() => triggerDownloadReceipt(activeRef)}
+                  >
+                    <Download size={16} /> Download Receipt
+                  </button>
                   <a href={mailtoHref} className="btn btn-primary">
-                    <Mail size={15} /> Open in Email App
+                    <Mail size={15} /> Email App
                   </a>
                   <button type="button" className="btn btn-soft" onClick={handleCopy}>
-                    <Copy size={15} /> Copy Enquiry Summary
+                    <Copy size={15} /> Copy Summary
                   </button>
                   <button type="button" className="btn btn-outline" onClick={() => setResult(null)}>
-                    Edit Enquiry
+                    Edit
                   </button>
                 </div>
               </div>
@@ -356,13 +407,22 @@ export const ContactPage: React.FC = () => {
                   />
                 </div>
 
-                <button type="submit" disabled={submitting} className="btn btn-primary btn-lg" style={{ width: '100%' }}>
-                  <Send size={16} />
-                  {submitting ? 'Preparing Enquiry...' : 'Submit Enquiry'}
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <button type="submit" disabled={submitting} className="btn btn-primary btn-lg" style={{ flex: 1 }}>
+                    <Send size={16} />
+                    {submitting ? 'Preparing Request...' : 'Confirm & Send via WhatsApp'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-gold btn-lg"
+                    onClick={() => triggerDownloadReceipt(activeRef)}
+                  >
+                    <Download size={16} /> Download Receipt
+                  </button>
+                </div>
 
                 <div style={{ fontSize: 12, color: '#1F5138', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <ShieldCheck size={14} /> Privacy respected — your enquiry is used solely to assist with your travel planning.
+                  <ShieldCheck size={14} /> Privacy respected — your booking request goes directly to the owner ({OWNER_CONFIG.displayWhatsApp}) via WhatsApp and you can download your receipt anytime.
                 </div>
               </form>
             )}
