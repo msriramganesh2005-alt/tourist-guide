@@ -115,7 +115,7 @@ export const FlightsPage: React.FC = () => {
       {/* Airport helper cards */}
       <div className="grid-2" style={{ marginBottom: 20 }}>
         <div className="card" style={{ padding: '16px 20px', display: 'flex', gap: 14, alignItems: 'center' }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: '#FDF0FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#50065E', fontWeight: 700, flexShrink: 0 }}>
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: '#EDF2EF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#142C24', fontWeight: 700, flexShrink: 0 }}>
             TRZ
           </div>
           <div>
@@ -191,7 +191,7 @@ export const FlightsPage: React.FC = () => {
             <strong>Flight API Adapter:</strong> {apiStatus.note}
           </span>
         </div>
-        <Link to="/visa" className="badge badge-plum">Need India e-Visa? View 6 Steps →</Link>
+        <Link to="/visa" className="badge badge-forest">Need India e-Visa? View 6 Steps →</Link>
       </div>
 
       {/* Search bar */}
@@ -299,12 +299,12 @@ export const FlightsPage: React.FC = () => {
         <aside className="listing-sidebar">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
             <h2 style={{ fontSize: 16, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-              <SlidersHorizontal size={16} color="#811994" /> Filters
+              <SlidersHorizontal size={16} color="#1D3E33" /> Filters
             </h2>
             <button
               type="button"
               onClick={clearAll}
-              style={{ fontSize: 12.5, fontWeight: 600, color: '#A226B8', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              style={{ fontSize: 12.5, fontWeight: 600, color: '#7B5F35', display: 'inline-flex', alignItems: 'center', gap: 4 }}
             >
               <RotateCcw size={12} /> Reset
             </button>
@@ -324,7 +324,7 @@ export const FlightsPage: React.FC = () => {
                     name="stops"
                     checked={stopsFilter === opt.val}
                     onChange={() => setStopsFilter(opt.val as typeof stopsFilter)}
-                    style={{ accentColor: '#A226B8' }}
+                    style={{ accentColor: '#142C24' }}
                   />
                   <span>{opt.label}</span>
                 </label>
@@ -341,7 +341,7 @@ export const FlightsPage: React.FC = () => {
                 <button
                   key={cab}
                   type="button"
-                  className={`chip chip-plum ${cabinFilter === cab ? 'active' : ''}`}
+                  className={`chip ${cabinFilter === cab ? 'active' : ''}`}
                   style={{ height: 32, fontSize: 12 }}
                   onClick={() => setCabinFilter(cab)}
                 >
@@ -353,7 +353,7 @@ export const FlightsPage: React.FC = () => {
 
           <hr className="divider" />
           <div style={{ background: '#FBF8F5', padding: 12, borderRadius: 12, border: '1px solid #EDE9E5', fontSize: 12.5, color: '#55504C' }}>
-            <strong style={{ color: '#50065E', display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
+            <strong style={{ color: '#142C24', display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
               <Plane size={13} /> Pro Circuit Tip
             </strong>
             International visitors often save time by flying <strong>into Chennai (MAA)</strong>, visiting Tiruvannamalai first, then Kumbakonam → Thanjavur → Trichy, and flying <strong>out of TRZ</strong>!
@@ -379,7 +379,7 @@ export const FlightsPage: React.FC = () => {
             </div>
 
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <ArrowUpDown size={14} color="#50065E" />
+              <ArrowUpDown size={14} color="#142C24" />
               <select
                 aria-label="Sort flights"
                 className="select"

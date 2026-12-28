@@ -57,10 +57,10 @@ export const VISA_STEPS: VisaStep[] = [
     details: [
       'Passport bio-data page scan (PDF format, 10 KB – 300 KB, clearly readable with no glare).',
       'Recent front-facing passport photograph (JPEG format, 10 KB – 1 MB, white background, square 350×350 px minimum, no glasses).',
-      'Confirmed or tentative arrival airport (MAA Chennai or TRZ Trichy) and your first hotel address from our Hotels page.',
+      'Confirmed or tentative arrival airport (MAA Chennai or TRZ Trichy) and destination address for your immigration form.',
       'Return/onward flight itinerary details and emergency contact information.',
     ],
-    tip: 'Use our Hotels & Flights pages first to pick your stay and arrival hub — you will need the hotel name, city, and address during the form.',
+    tip: 'Review our Flights & Destinations pages to map out your entry airport (Chennai or Trichy) and initial city before submitting the form.',
     checklistKey: 'documents-ready',
   },
   {
@@ -87,7 +87,7 @@ export const VISA_STEPS: VisaStep[] = [
       'Save the payment confirmation receipt and final 12-character Application ID immediately.',
       'Typical 30-day e-Tourist fee is approx. $25 USD (April–June may offer reduced $10 USD rates for select nationalities; fee-exempt for select countries).',
     ],
-    tip: 'Add your visa fee into our Trip Planner budget estimator so your grand total includes immigration costs alongside flights and hotels.',
+    tip: 'Add your visa fee into our Itinerary Estimator so your estimated touring total reflects entry costs alongside flights and guiding.',
     checklistKey: 'fee-paid',
   },
   {
@@ -145,7 +145,7 @@ export const VISA_DOCUMENT_CHECKLIST = [
   'Passport with minimum 6 months validity & 2 blank pages',
   'PDF scan of passport bio-data page (10–300 KB)',
   'Digital front-facing photo (JPEG, white background, 350×350px+)',
-  'Confirmed or tentative hotel address in Tamil Nadu',
+  'Destination arrival address in Tamil Nadu',
   'Return / onward flight itinerary',
   'Printed copy of approved ETA (2 copies recommended)',
   'Valid international card for official online fee',

@@ -1,11 +1,11 @@
 // ============================================================================
-// Sacred Tamil Nadu — Live Travel API Backend Proxy (Zero Dependencies, Node 22+)
-// Connects securely to Amadeus Self-Service APIs (Flight Offers & Hotel Search)
+// Discover Tamil Nadu — Travel API Backend Proxy (Zero Dependencies, Node 22+)
+// Connects securely to Amadeus Self-Service Flight Offers API
 // keeping AMADEUS_CLIENT_ID / AMADEUS_CLIENT_SECRET off the browser frontend.
 //
 // Run:
 //   1. Copy .env.example to .env and fill in AMADEUS_CLIENT_ID & AMADEUS_CLIENT_SECRET
-//   2. Start server: node --env-file=.env server/index.mjs
+//   2. Start server: npm run server
 //   3. Point frontend .env: VITE_TRAVEL_API_PROXY=http://localhost:8787/api
 // ============================================================================
 
@@ -13,7 +13,6 @@ import http from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-// Lightweight .env loader (works even if invoked without --env-file)
 const envPath = resolve(process.cwd(), '.env');
 if (existsSync(envPath)) {
   for (const rawLine of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
@@ -33,7 +32,6 @@ const AMADEUS_BASE = (process.env.AMADEUS_BASE_URL || 'https://test.api.amadeus.
 const CLIENT_ID = process.env.AMADEUS_CLIENT_ID || '';
 const CLIENT_SECRET = process.env.AMADEUS_CLIENT_SECRET || '';
 
-// Currency conversion helper to INR so frontend's USD/EUR/GBP/INR toggle stays accurate
 const TO_INR = {
   INR: 1,
   USD: 84,
@@ -41,13 +39,6 @@ const TO_INR = {
   GBP: 106,
   SGD: 63,
   AED: 22.9,
-};
-
-const CITY_META = {
-  tiruvannamalai: { name: 'Tiruvannamalai', lat: 12.2319, lng: 79.0677, radiusKm: 12 },
-  thanjavur: { name: 'Thanjavur', lat: 10.7828, lng: 79.1318, radiusKm: 12 },
-  trichy: { name: 'Trichy', lat: 10.8625, lng: 78.6901, radiusKm: 15 },
-  kumbakonam: { name: 'Kumbakonam', lat: 10.9585, lng: 79.3736, radiusKm: 12 },
 };
 
 const AIRLINE_NAMES = {
@@ -157,7 +148,7 @@ function sendJson(res, status, payload) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   });
   res.end(JSON.stringify(payload));
@@ -178,7 +169,7 @@ async function handleFlights(url, res) {
 
   if (!hasCredentials()) {
     return sendJson(res, 503, {
-      error: 'Amadeus credentials not configured in .env yet. Copy .env.example to .env and add AMADEUS_CLIENT_ID / AMADEUS_CLIENT_SECRET.',
+      error: 'Amadeus credentials not configured in .env yet.',
       configured: false,
       flights: [],
     });
@@ -285,126 +276,31 @@ async function handleFlights(url, res) {
   });
 }
 
-async function handleHotels(url, res) {
-  const cityParam = (url.searchParams.get('city') || 'all').toLowerCase();
-  const checkIn = (url.searchParams.get('checkIn') || '').trim();
-  const checkOut = (url.searchParams.get('checkOut') || '').trim();
-  const guests = Math.max(1, Math.min(8, Number(url.searchParams.get('guests') || 2)));
+// Lightweight validated travel enquiry endpoint (saves to in-memory log; connect email/CRM webhook in production)
+const enquiries = [];
 
-  if (!hasCredentials()) {
-    return sendJson(res, 503, {
-      error: 'Amadeus credentials not configured in .env yet.',
-      configured: false,
-      hotels: [],
-    });
-  }
-
-  if ((checkIn && isPastDate(checkIn)) || (checkOut && checkIn && checkOut <= checkIn)) {
-    return sendJson(res, 400, {
-      error: 'Please provide valid future check-in and check-out dates.',
-      hotels: [],
-    });
-  }
-
-  const targets =
-    cityParam !== 'all' && CITY_META[cityParam] ? [cityParam] : Object.keys(CITY_META);
-  const token = await getAmadeusToken();
-  const defaultCheckIn = checkIn || new Date(Date.now() + 7 * 86400_000).toISOString().slice(0, 10);
-  const defaultCheckOut = checkOut || new Date(Date.now() + 9 * 86400_000).toISOString().slice(0, 10);
-  const nights = Math.max(
-    1,
-    Math.round((Date.parse(defaultCheckOut) - Date.parse(defaultCheckIn)) / 86400_000)
-  );
-
-  const hotels = [];
-  for (const cid of targets) {
-    const meta = CITY_META[cid];
-    try {
-      const listQs = new URLSearchParams({
-        latitude: String(meta.lat),
-        longitude: String(meta.lng),
-        radius: String(meta.radiusKm),
-        radiusUnit: 'KM',
-      });
-      const listRes = await fetch(
-        `${AMADEUS_BASE}/v1/reference-data/locations/hotels/by-geocode?${listQs.toString()}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      if (!listRes.ok) continue;
-      const listJson = await listRes.json();
-      const ids = (listJson.data || []).slice(0, 8).map((h) => h.hotelId).filter(Boolean);
-      if (ids.length === 0) continue;
-
-      const offerQs = new URLSearchParams({
-        hotelIds: ids.join(','),
-        adults: String(guests),
-        checkInDate: defaultCheckIn,
-        checkOutDate: defaultCheckOut,
-      });
-      const offerRes = await fetch(
-        `${AMADEUS_BASE}/v3/shopping/hotel-offers?${offerQs.toString()}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      if (!offerRes.ok) continue;
-      const offerJson = await offerRes.json();
-
-      for (const item of offerJson.data || []) {
-        const h = item.hotel;
-        const o = item.offers?.[0];
-        if (!h || !o) continue;
-        const totalINR = convertToINR(o.price?.total || 0, o.price?.currency || 'INR');
-        const perNight = Math.max(500, Math.round(totalINR / nights));
-        const q = encodeURIComponent(`${h.name} ${meta.name} Tamil Nadu`);
-        hotels.push({
-          id: `am-h-${h.hotelId}`,
-          cityId: cid,
-          cityName: meta.name,
-          name: h.name,
-          tier: perNight < 1800 ? 'Budget' : perNight < 3200 ? 'Economy' : perNight < 5500 ? 'Mid-Range' : perNight < 8500 ? 'Heritage Boutique' : 'Luxury',
-          stars: Number(h.rating || 3),
-          guestRating: 4.3,
-          reviewCount: 250,
-          distanceToTempleKm: Number((h.hotelDistance?.distance || 1.5).toFixed(1)),
-          address: `${meta.name}, Tamil Nadu, India`,
-          coordinates: { lat: Number(h.latitude || meta.lat), lng: Number(h.longitude || meta.lng) },
-          lowestPriceINR: perNight,
-          originalPriceINR: Math.round(perNight * 1.18),
-          amenities: ['Live Availability', 'Concierge Booking', 'Free Wi-Fi'],
-          roomType: o.room?.description?.text || 'Standard Room',
-          image: perNight > 5500 ? '/images/hotel-luxury.jpg' : '/images/hotel-budget.jpg',
-          description: `Real-time Amadeus hotel offer near ${meta.name} for ${defaultCheckIn} to ${defaultCheckOut}.`,
-          providerOffers: [
-            {
-              provider: 'Booking.com',
-              pricePerNightINR: perNight,
-              freeCancellation: true,
-              breakfastIncluded: false,
-              url: `https://www.booking.com/searchresults.html?ss=${q}&checkin=${defaultCheckIn}&checkout=${defaultCheckOut}&group_adults=${guests}`,
-            },
-            {
-              provider: 'Agoda',
-              pricePerNightINR: Math.round(perNight * 1.03),
-              freeCancellation: true,
-              breakfastIncluded: false,
-              url: `https://www.agoda.com/search?textToSearch=${q}&checkIn=${defaultCheckIn}&adults=${guests}`,
-            },
-          ],
-          dataSource: 'live-amadeus',
-        });
-      }
-    } catch {
-      // skip failing city gracefully
+async function handleEnquiry(req, res) {
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  try {
+    const body = JSON.parse(raw || '{}');
+    const required = ['fullName', 'email', 'country', 'phone', 'destination', 'experienceType'];
+    const missing = required.filter((k) => !body[k] || String(body[k]).trim() === '');
+    if (missing.length > 0) {
+      return sendJson(res, 400, { error: `Missing required fields: ${missing.join(', ')}` });
     }
+    const ref = `DTN-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const record = { ref, receivedAt: new Date().toISOString(), ...body };
+    enquiries.push(record);
+    console.log(`[ENQUIRY] ${ref} from ${body.fullName} (${body.country}) — ${body.email}`);
+    return sendJson(res, 201, {
+      ok: true,
+      ref,
+      message: 'Your travel enquiry has been received by our team.',
+    });
+  } catch {
+    return sendJson(res, 400, { error: 'Invalid JSON request body.' });
   }
-
-  hotels.sort((a, b) => a.lowestPriceINR - b.lowestPriceINR);
-  return sendJson(res, 200, {
-    source: 'live-amadeus',
-    checkIn: defaultCheckIn,
-    checkOut: defaultCheckOut,
-    count: hotels.length,
-    hotels,
-  });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -412,7 +308,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     });
     return res.end();
@@ -426,13 +322,13 @@ const server = http.createServer(async (req, res) => {
         configured: hasCredentials(),
         baseUrl: AMADEUS_BASE,
         message: hasCredentials()
-          ? 'Live Amadeus API proxy ready.'
+          ? 'Live Amadeus Flight API proxy ready.'
           : 'Proxy running, waiting for AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET in .env.',
       });
     }
-    if (url.pathname === '/api/flights') return await handleFlights(url, res);
-    if (url.pathname === '/api/hotels') return await handleHotels(url, res);
-    return sendJson(res, 404, { error: 'Route not found. Try /api/health, /api/flights, or /api/hotels.' });
+    if (url.pathname === '/api/flights' && req.method === 'GET') return await handleFlights(url, res);
+    if (url.pathname === '/api/enquiries' && req.method === 'POST') return await handleEnquiry(req, res);
+    return sendJson(res, 404, { error: 'Route not found. Try /api/health, /api/flights, or POST /api/enquiries.' });
   } catch (err) {
     return sendJson(res, 502, {
       error: err instanceof Error ? err.message : 'Upstream travel API error',
@@ -441,6 +337,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Sacred TN Live Travel API Proxy listening on http://localhost:${PORT}`);
-  console.log(`Amadeus configured: ${hasCredentials() ? 'YES (Live mode ready!)' : 'NO (Add keys to .env)'}`);
+  console.log(`Discover Tamil Nadu API Proxy listening on http://localhost:${PORT}`);
+  console.log(`Amadeus flights configured: ${hasCredentials() ? 'YES' : 'NO (Add keys to .env)'}`);
 });

@@ -1,11 +1,9 @@
-import { HOTELS } from '../data/hotels';
 import { FLIGHTS, generateFlightsForOrigin } from '../data/flights';
-import type { FlightOffer, Hotel, TempleId } from '../types';
+import type { FlightOffer } from '../types';
 
 export interface ApiStatus {
   mode: 'live-api' | 'curated-with-live-links';
   provider: string;
-  hotelCount: number;
   flightCount: number;
   note: string;
 }
@@ -16,26 +14,17 @@ export function getApiStatus(): ApiStatus {
   if (PROXY_URL) {
     return {
       mode: 'live-api',
-      provider: 'Connected Travel API Proxy (Amadeus / Partner Feed)',
-      hotelCount: HOTELS.length,
+      provider: 'Connected Flight API Proxy (Amadeus)',
       flightCount: FLIGHTS.length,
-      note: 'Fetching live real-time fares and availability via your configured backend proxy.',
+      note: 'Fetching live real-time flight schedules and reference fares via your configured backend proxy.',
     };
   }
   return {
     mode: 'curated-with-live-links',
-    provider: 'Multi-Provider Travel Feed (API-Ready Adapter)',
-    hotelCount: HOTELS.length,
+    provider: 'International Flight Discovery Guide',
     flightCount: FLIGHTS.length,
-    note: 'Showing verified lowest-to-highest reference fares with live deep links to Booking.com, Agoda, MakeMyTrip, Goibibo, Expedia, Google Flights & Skyscanner. Add VITE_TRAVEL_API_PROXY in .env to switch to live Amadeus/RapidAPI JSON feeds.',
+    note: 'Showing estimated planning fares (lowest to highest) with direct date-aware links to Google Flights, Skyscanner, MakeMyTrip, and Cleartrip.',
   };
-}
-
-export interface HotelSearchParams {
-  cityId?: TempleId | 'all';
-  checkIn?: string;
-  checkOut?: string;
-  guests?: number;
 }
 
 function getTodayISO() {
@@ -67,65 +56,6 @@ function enrichFlightLinks(from: string, to: string, airline: string, departureD
   ];
 }
 
-export async function searchHotels(params: HotelSearchParams = {}): Promise<Hotel[]> {
-  if (params.checkIn && params.checkIn < getTodayISO()) {
-    return [];
-  }
-  if (PROXY_URL) {
-    try {
-      const qs = new URLSearchParams({
-        city: params.cityId ?? 'all',
-        checkIn: params.checkIn ?? '',
-        checkOut: params.checkOut ?? '',
-        guests: String(params.guests ?? 2),
-      });
-      const res = await fetch(`${PROXY_URL}/hotels?${qs.toString()}`);
-      if (res.ok) {
-        const data = (await res.json()) as { hotels?: Hotel[] };
-        if (Array.isArray(data.hotels) && data.hotels.length > 0) {
-          return [...data.hotels].sort((a, b) => a.lowestPriceINR - b.lowestPriceINR);
-        }
-      }
-    } catch {
-      // Gracefully fall back to curated catalog if proxy is unavailable
-    }
-  }
-
-  let list = [...HOTELS];
-  if (params.cityId && params.cityId !== 'all') {
-    list = list.filter((h) => h.cityId === params.cityId);
-  }
-  // Always enrich ALL provider URLs with user's exact selected dates & guests
-  list = list.map((h) => ({
-    ...h,
-    providerOffers: h.providerOffers.map((offer) => {
-      const q = encodeURIComponent(`${h.name} ${h.cityName} Tamil Nadu`);
-      if (offer.provider === 'Booking.com' && params.checkIn && params.checkOut) {
-        return {
-          ...offer,
-          url: `https://www.booking.com/searchresults.html?ss=${q}&checkin=${params.checkIn}&checkout=${params.checkOut}&group_adults=${params.guests ?? 2}`,
-        };
-      }
-      if (offer.provider === 'Agoda' && params.checkIn) {
-        return {
-          ...offer,
-          url: `https://www.agoda.com/search?textToSearch=${q}&checkIn=${params.checkIn}&adults=${params.guests ?? 2}`,
-        };
-      }
-      if (offer.provider === 'Expedia' && params.checkIn && params.checkOut) {
-        return {
-          ...offer,
-          url: `https://www.expedia.co.in/Hotel-Search?destination=${q}&startDate=${params.checkIn}&endDate=${params.checkOut}&adults=${params.guests ?? 2}`,
-        };
-      }
-      return offer;
-    }),
-  }));
-
-  // Default order: strictly LOWEST PRICE to HIGHEST PRICE
-  return list.sort((a, b) => a.lowestPriceINR - b.lowestPriceINR);
-}
-
 export interface FlightSearchParams {
   fromCode?: string;
   customOriginLabel?: string;
@@ -136,7 +66,6 @@ export interface FlightSearchParams {
 }
 
 export async function searchFlights(params: FlightSearchParams = {}): Promise<FlightOffer[]> {
-  // Never show flights for past/due dates
   if (params.departureDate && params.departureDate < getTodayISO()) {
     return [];
   }
@@ -157,19 +86,17 @@ export async function searchFlights(params: FlightSearchParams = {}): Promise<Fl
         }
       }
     } catch {
-      // Fall back gracefully
+      // Fall back gracefully to estimated planning catalog
     }
   }
 
   let list = [...FLIGHTS];
   if (params.fromCode && params.fromCode !== 'ALL') {
     const curatedMatches = list.filter((f) => f.fromCode === params.fromCode);
-    if (curatedMatches.length > 0) {
-      list = curatedMatches;
-    } else {
-      // Dynamically generate realistic fares + live Google Flights/Skyscanner/MMT/Cleartrip links for ANY country/airport!
-      list = generateFlightsForOrigin(params.fromCode, params.customOriginLabel);
-    }
+    list =
+      curatedMatches.length > 0
+        ? curatedMatches
+        : generateFlightsForOrigin(params.fromCode, params.customOriginLabel);
   } else if (params.type && params.type !== 'All') {
     list = list.filter((f) => f.type === params.type);
   }
@@ -177,14 +104,60 @@ export async function searchFlights(params: FlightSearchParams = {}): Promise<Fl
     list = list.filter((f) => f.toCode === params.toCode);
   }
 
-  // Enrich every booking link with the user's exact selected departureDate
   list = list.map((f) => ({
     ...f,
     bookingLinks: enrichFlightLinks(f.fromCode, f.toCode, f.airline, params.departureDate),
   }));
 
-  // Default order: strictly LOWEST FARE to HIGHEST FARE
   return list.sort((a, b) => a.priceINR - b.priceINR);
+}
+
+export interface TravelEnquiryPayload {
+  fullName: string;
+  email: string;
+  country: string;
+  phone: string;
+  destination: string;
+  experienceType: string;
+  travelers: number;
+  travelPeriod: string;
+  message: string;
+  itinerarySummary?: string;
+}
+
+export interface EnquiryResult {
+  mode: 'backend-api' | 'prepared-mailto';
+  ok: boolean;
+  ref?: string;
+  message: string;
+}
+
+export async function submitTravelEnquiry(payload: TravelEnquiryPayload): Promise<EnquiryResult> {
+  if (PROXY_URL) {
+    const res = await fetch(`${PROXY_URL}/enquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || 'Unable to submit your enquiry right now. Please try again.');
+    }
+    return {
+      mode: 'backend-api',
+      ok: true,
+      ref: data.ref,
+      message: data.message || 'Your travel enquiry has been received by our team.',
+    };
+  }
+
+  // No fake submission — clearly indicate static preview mode so user can copy or send directly via email
+  return {
+    mode: 'prepared-mailto',
+    ok: true,
+    message:
+      'Your enquiry summary is ready below. No backend server is connected in this static preview — use "Copy Enquiry Summary" or "Open in Email App" to send it directly to our travel desk.',
+  };
 }
 
 export function buildGoogleMapsSearchUrl(lat: number, lng: number, label?: string) {
@@ -205,6 +178,5 @@ export function buildGoogleMapsDirectionsUrl(points: Array<{ lat: number; lng: n
 }
 
 export function buildGoogleMapsEmbedUrl(lat: number, lng: number, zoom = 14) {
-  // Keyless public Google Maps embed URL — works out of the box with zero API billing required
   return `https://maps.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`;
 }

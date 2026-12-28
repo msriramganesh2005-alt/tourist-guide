@@ -55,9 +55,9 @@ export const VisaPage: React.FC = () => {
       <div
         className="card"
         style={{
-          padding: '32px 30px',
+          padding: '34px 32px',
           marginBottom: 28,
-          background: 'linear-gradient(125deg, #3F004C 0%, #600D70 60%, #811994 100%)',
+          background: 'linear-gradient(125deg, #0D1E18 0%, #142C24 60%, #1D3E33 100%)',
           color: '#FFFFFF',
           border: 'none',
         }}
@@ -141,11 +141,11 @@ export const VisaPage: React.FC = () => {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 8,
-                  borderColor: active ? '#A226B8' : undefined,
-                  background: active ? '#FDF0FF' : '#FFFFFF',
+                  borderColor: active ? '#1D3E33' : undefined,
+                  background: active ? '#EDF2EF' : '#FFFFFF',
                 }}
               >
-                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#811994', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#1D3E33', textTransform: 'uppercase' }}>
                   {tier.validity}
                 </div>
                 <h3 style={{ fontSize: 16.5, fontWeight: 600 }}>{tier.label}</h3>
@@ -188,7 +188,7 @@ export const VisaPage: React.FC = () => {
                 className="card"
                 style={{
                   padding: '22px 24px',
-                  borderLeft: done ? '4px solid #2D6640' : '4px solid #DFB2E7',
+                  borderLeft: done ? '4px solid #1F5138' : '4px solid #C6A46D',
                   background: done ? '#F6FBF7' : '#FFFFFF',
                 }}
               >
@@ -199,7 +199,7 @@ export const VisaPage: React.FC = () => {
                         width: 36,
                         height: 36,
                         borderRadius: 10,
-                        background: done ? '#2D6640' : '#50065E',
+                        background: done ? '#1F5138' : '#142C24',
                         color: '#FFFFFF',
                         fontWeight: 700,
                         fontSize: 15,
@@ -225,7 +225,7 @@ export const VisaPage: React.FC = () => {
                 <ul style={{ listStyle: 'none', marginTop: 14, paddingLeft: 50, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {step.details.map((d) => (
                     <li key={d} style={{ fontSize: 14, color: '#55504C', lineHeight: 1.6, display: 'flex', gap: 8 }}>
-                      <span style={{ color: '#A226B8', fontWeight: 700 }}>•</span>
+                      <span style={{ color: '#997743', fontWeight: 700 }}>•</span>
                       <span>{d}</span>
                     </li>
                   ))}
@@ -305,13 +305,13 @@ export const VisaPage: React.FC = () => {
 
           <div className="card" style={{ padding: 22 }}>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 19, fontWeight: 600, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <PlaneLanding size={18} color="#811994" /> Authorized e-Visa Airports
+              <PlaneLanding size={18} color="#1D3E33" /> Authorized e-Visa Airports
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {AUTHORIZED_AIRPORTS.map((ap) => (
                 <div key={ap.code} style={{ background: '#FBF8F5', padding: 12, borderRadius: 10, border: '1px solid #EDE9E5' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 3 }}>
-                    <strong style={{ fontSize: 14, color: '#50065E' }}>{ap.code} — {ap.name.split(' ')[0]}</strong>
+                    <strong style={{ fontSize: 14, color: '#142C24' }}>{ap.code} — {ap.name.split(' ')[0]}</strong>
                     <span className="badge badge-lowest" style={{ fontSize: 10 }}>e-Visa OK</span>
                   </div>
                   <div style={{ fontSize: 12, color: '#736C67' }}>{ap.distanceNote}</div>
@@ -320,19 +320,19 @@ export const VisaPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ padding: 20, background: '#FDF0FF', borderColor: '#DFB2E7' }}>
-            <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontWeight: 600, color: '#50065E', marginBottom: 6 }}>
+          <div className="card" style={{ padding: 20, background: '#EDF2EF', borderColor: '#C4D2CC' }}>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontWeight: 600, color: '#142C24', marginBottom: 6 }}>
               <ShieldCheck size={17} /> Next Step Ready?
             </div>
-            <p style={{ fontSize: 12.5, color: '#55504C', marginBottom: 12 }}>
-              Official applications must only be filed at <strong>indianvisaonline.gov.in</strong>. Need help picking arrival flights and hotel addresses for your form?
+            <p style={{ fontSize: 12.5, color: '#43403B', marginBottom: 12 }}>
+              Official applications must only be filed at <strong>indianvisaonline.gov.in</strong>. Need help planning your arrival airport and destinations?
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <Link to="/flights" className="btn btn-primary btn-sm">
-                Pick Flights <ArrowRight size={13} />
+                Explore Flights <ArrowRight size={13} />
               </Link>
-              <Link to="/hotels" className="btn btn-outline btn-sm">
-                Pick Hotels
+              <Link to="/contact" className="btn btn-outline btn-sm">
+                Enquire With Us
               </Link>
             </div>
           </div>

@@ -1,59 +1,67 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  CalendarCheck,
   Compass,
-  Hotel,
-  MapPin,
-  Plane,
-  ShieldCheck,
-  Sparkles,
   FileCheck2,
-  Calculator,
-  Headphones,
-  CheckCircle2,
+  MapPin,
+  Search,
+  ShieldCheck,
+  Utensils,
+  Trees,
+  Landmark,
+  Flame,
+  Camera,
+  Waves,
+  Globe,
 } from 'lucide-react';
 import { TEMPLES } from '../data/temples';
-import { HOTELS } from '../data/hotels';
-import { FLIGHTS } from '../data/flights';
+import { EXPERIENCE_CATEGORIES, EXPERIENCES, PHOTO_GALLERY } from '../data/experiences';
 import { TempleCard } from '../components/TempleCard';
-import { HotelCard } from '../components/HotelCard';
-import { useTrip } from '../context/TripContext';
+import { PhotoGallery } from '../components/PhotoGallery';
 
 export const HomePage: React.FC = () => {
-  const { budget, formatPrice } = useTrip();
+  const navigate = useNavigate();
+  const [searchDestination, setSearchDestination] = useState('');
+  const [searchExperience, setSearchExperience] = useState('');
 
-  const lowestHotels = TEMPLES.map(
-    (t) =>
-      HOTELS.filter((h) => h.cityId === t.id).sort((a, b) => a.lowestPriceINR - b.lowestPriceINR)[0]
-  );
+  const handleDiscoverSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchDestination) {
+      navigate(`/destinations/${searchDestination}`);
+    } else if (searchExperience) {
+      navigate('/experiences');
+    } else {
+      navigate('/destinations');
+    }
+  };
 
-  const lowestFlight = [...FLIGHTS].sort((a, b) => a.priceINR - b.priceINR)[0];
+  const featuredExperiences = EXPERIENCES.slice(0, 6);
 
   return (
     <div className="animate-fade-up">
-      {/* ================= HERO BANNER ================= */}
+      {/* ================= FULL-WIDTH LUXURY HERO ================= */}
       <section
         style={{
           position: 'relative',
-          minHeight: 540,
+          minHeight: '84vh',
+          maxHeight: 820,
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
-          background: '#231535',
+          background: '#0D1E18',
         }}
       >
         <img
           src="./images/hero-banner.jpg"
-          alt="Sunrise over ancient South Indian Chola temples in Tamil Nadu"
+          alt="Golden sunrise over ancient South Indian temple architecture and reflecting tank"
           style={{
             position: 'absolute',
             inset: 0,
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.86,
+            opacity: 0.88,
           }}
         />
         <div
@@ -61,201 +69,142 @@ export const HomePage: React.FC = () => {
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(95deg, rgba(35,21,53,0.92) 0%, rgba(63,0,76,0.72) 48%, rgba(35,21,53,0.28) 100%)',
+              'linear-gradient(100deg, rgba(13,30,24,0.88) 0%, rgba(13,30,24,0.58) 52%, rgba(13,30,24,0.22) 100%)',
           }}
         />
 
-        <div className="container" style={{ position: 'relative', zIndex: 2, padding: '64px 24px 86px' }}>
-          <div style={{ maxWidth: 680 }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '6px 14px',
-                borderRadius: 999,
-                background: 'rgba(228, 200, 135, 0.18)',
-                border: '1px solid rgba(228, 200, 135, 0.45)',
-                color: '#F5ECD8',
-                fontSize: 12,
-                fontWeight: 600,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                marginBottom: 18,
-              }}
-            >
-              <Sparkles size={13} color="#E4C887" />
-              Tiruvannamalai • Thanjavur • Trichy • Kumbakonam
+        <div className="container" style={{ position: 'relative', zIndex: 2, padding: '80px 28px 110px' }}>
+          <div style={{ maxWidth: 700 }}>
+            <span className="eyebrow eyebrow-light" style={{ marginBottom: 20 }}>
+              Curated Journeys Across Southern India
             </span>
 
             <h1
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(34px, 4.8vw, 56px)',
-                fontWeight: 700,
-                lineHeight: 1.12,
+                fontSize: 'clamp(38px, 5.4vw, 66px)',
+                fontWeight: 500,
+                lineHeight: 1.08,
                 color: '#FFFFFF',
-                marginBottom: 18,
+                letterSpacing: '-0.02em',
+                marginBottom: 22,
               }}
             >
-              See Every Option. We Act as Your Guide &amp; Book Everything For You.
+              Discover the Extraordinary India
             </h1>
 
             <p
               style={{
-                fontSize: 16.5,
-                color: '#F5ECD8',
-                lineHeight: 1.65,
-                maxWidth: 620,
-                marginBottom: 28,
+                fontSize: 17.5,
+                color: '#F1EAE0',
+                lineHeight: 1.7,
+                maxWidth: 580,
+                marginBottom: 34,
                 opacity: 0.94,
               }}
             >
-              Built especially for international &amp; overseas guests visiting Tiruvannamalai, Thanjavur,
-              Trichy &amp; Kumbakonam. Transparently browse India e-Visa steps, flights, lowest-price hotels,
-              and 40 km sights — then send one request and our local team takes care of every booking,
-              airport pickup, private driver, and guided temple darshan.
+              Journey through thousand-year-old granite temples, misty wildlife reserves, spice-scented culinary lanes, artisan villages, and tranquil coastal dawns — thoughtfully guided for international travellers.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <Link to="/planner" className="btn btn-gold btn-lg">
-                <CalendarCheck size={18} />
-                Build My Trip ({budget.estimatedDays} Days • {formatPrice(budget.grandTotalINR)})
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+              <Link to="/destinations" className="btn btn-gold btn-lg">
+                Explore Destinations
+                <ArrowRight size={17} />
               </Link>
-              <Link
-                to="/contact"
-                className="btn btn-lg"
-                style={{
-                  background: 'rgba(255,255,255,0.16)',
-                  color: '#FFFFFF',
-                  border: '1px solid rgba(255,255,255,0.4)',
-                  backdropFilter: 'blur(8px)',
-                }}
-              >
-                <Headphones size={18} />
-                Have Us Book Everything
+              <Link to="/experiences" className="btn btn-outline-light btn-lg">
+                Discover Experiences
               </Link>
             </div>
 
             <div
               style={{
-                marginTop: 28,
+                marginTop: 40,
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: 18,
-                fontSize: 13,
-                color: '#EDE9E5',
+                gap: 24,
+                fontSize: 12.5,
+                color: '#E5DDD0',
+                letterSpacing: '0.02em',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <ShieldCheck size={15} color="#E4C887" /> 100% Copyright-Free Licensed Photos
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <Globe size={15} color="#C6A46D" /> Built for International Visitors
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <CheckCircle2 size={15} color="#E4C887" /> Stays from {formatPrice(lowestHotels[3].lowestPriceINR)}/night
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <ShieldCheck size={15} color="#C6A46D" /> Trusted Local Cultural Guides
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Plane size={15} color="#E4C887" /> Flights from {formatPrice(lowestFlight.priceINR)}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                <FileCheck2 size={15} color="#C6A46D" /> Clear e-Visa &amp; Route Guidance
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ================= FLOATING QUICK JOURNEY BAR ================= */}
-      <section className="container" style={{ marginTop: -44, position: 'relative', zIndex: 10 }}>
-        <div
+      {/* ================= DESTINATION & EXPERIENCE DISCOVERY BAR ================= */}
+      <section className="container" style={{ marginTop: -50, position: 'relative', zIndex: 10 }}>
+        <form
+          onSubmit={handleDiscoverSubmit}
           className="card"
           style={{
-            padding: '18px 22px',
+            padding: '22px 26px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
-            gap: 14,
-            background: '#FFFFFF',
-            borderColor: '#EDDAB0',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: 16,
+            alignItems: 'end',
+            borderColor: '#DFCCA8',
+            boxShadow: '0 18px 44px rgba(13,30,24,0.12)',
           }}
         >
-          {[
-            { icon: FileCheck2, label: 'Step 1 • Visa Guide', value: '6-Step e-Visa', to: '/visa', color: '#811994' },
-            { icon: Plane, label: 'Step 2 • Lowest Flights', value: `From ${formatPrice(lowestFlight.priceINR)}`, to: '/flights', color: '#50065E' },
-            { icon: Hotel, label: 'Step 3 • Lowest Hotels', value: `From ${formatPrice(820)}/night`, to: '/hotels', color: '#2D6640' },
-            { icon: MapPin, label: 'Step 4 • 40 km Circuit', value: '24 Nearby Spots', to: '/map', color: '#8B713B' },
-            { icon: Calculator, label: 'Step 5 • Total Budget', value: `${budget.estimatedDays}d • ${formatPrice(budget.grandTotalINR)}`, to: '/planner', color: '#A226B8' },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.label}
-                to={item.to}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                  padding: '10px 12px',
-                  borderRadius: 12,
-                  background: '#FBF8F5',
-                  border: '1px solid #EDE9E5',
-                  transition: 'all 160ms ease',
-                }}
-              >
-                <div
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 10,
-                    background: '#FDF0FF',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: item.color,
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={19} />
-                </div>
-                <div>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: '#736C67' }}>{item.label}</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#282524' }}>{item.value}</div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+          <div>
+            <label className="label" htmlFor="discover-destination">Destination</label>
+            <select
+              id="discover-destination"
+              className="select"
+              value={searchDestination}
+              onChange={(e) => setSearchDestination(e.target.value)}
+            >
+              <option value="">All Heritage Destinations</option>
+              {TEMPLES.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.city} — {t.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="label" htmlFor="discover-experience">Experience Interest</label>
+            <select
+              id="discover-experience"
+              className="select"
+              value={searchExperience}
+              onChange={(e) => setSearchExperience(e.target.value)}
+            >
+              <option value="">Any Travel Style</option>
+              {EXPERIENCE_CATEGORIES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="label" htmlFor="discover-season">Best Travel Season</label>
+            <select id="discover-season" className="select" defaultValue="Oct – Mar">
+              <option value="Oct – Mar">Oct – Mar (Cool &amp; Ideal)</option>
+              <option value="Apr – Jun">Apr – Jun (Festival Season)</option>
+              <option value="Jul – Sep">Jul – Sep (Lush Green Monsoon)</option>
+            </select>
+          </div>
+
+          <button type="submit" className="btn btn-primary" style={{ height: 46 }}>
+            <Search size={16} />
+            Start Exploring
+          </button>
+        </form>
       </section>
 
-      {/* ================= HOW WE TAKE CARE OF EVERYTHING (4 STEPS) ================= */}
-      <section className="section" style={{ paddingBottom: 16 }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 28px' }}>
-            <span className="eyebrow eyebrow-gold">White-Glove Local Concierge</span>
-            <h2 className="section-title" style={{ marginTop: 10 }}>
-              How We Take Care of Everything For Foreign Guests
-            </h2>
-            <p style={{ fontSize: 15, color: '#736C67', marginTop: 6 }}>
-              No navigating unfamiliar Indian booking apps alone — choose your preferred options transparently, and our dedicated team handles every reservation and detail personally.
-            </p>
-          </div>
-          <div className="grid-4">
-            {[
-              { step: '01', title: 'Browse All Options', desc: 'See real USD / EUR / GBP / INR estimates for flights, lowest-to-highest hotels, temples, and 40 km sights.' },
-              { step: '02', title: 'Pick & Send One Request', desc: 'Add your favorite stays, flight, and spots to My Plan. Send one concierge request — no card payment required upfront.' },
-              { step: '03', title: 'We Book Everything', desc: 'Our team assists with your e-Visa forms, reserves your chosen hotels & flights, arranges a private AC cab & multilingual guide.' },
-              { step: '04', title: 'Arrive & Enjoy Peacefully', desc: 'Meet us at Chennai (MAA) or Trichy (TRZ) with a local SIM, forex guidance, darshan support, and 24/7 on-trip care.' },
-            ].map((s) => (
-              <div key={s.step} className="card" style={{ padding: 22, borderTop: '3px solid #A226B8' }}>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 28, fontWeight: 700, color: '#E4C887', lineHeight: 1 }}>
-                  {s.step}
-                </div>
-                <h3 style={{ fontSize: 17, fontWeight: 600, color: '#50065E', marginTop: 10, marginBottom: 6 }}>
-                  {s.title}
-                </h3>
-                <p style={{ fontSize: 13.5, color: '#55504C', lineHeight: 1.55 }}>{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FOUR SACRED TEMPLES ================= */}
+      {/* ================= FEATURED DESTINATIONS ================= */}
       <section className="section">
         <div className="container">
           <div
@@ -265,21 +214,20 @@ export const HomePage: React.FC = () => {
               alignItems: 'flex-end',
               flexWrap: 'wrap',
               gap: 16,
-              marginBottom: 28,
+              marginBottom: 34,
             }}
           >
             <div>
-              <span className="eyebrow">Four Sacred Destinations</span>
-              <h2 className="section-title" style={{ marginTop: 10 }}>
-                Explore the Iconic Tamil Nadu Temple Circuit
+              <span className="eyebrow">Featured Destinations</span>
+              <h2 className="section-title" style={{ marginTop: 12 }}>
+                Four Timeless Cities of Southern India
               </h2>
-              <p className="section-subtitle" style={{ marginTop: 6 }}>
-                Dive into centuries of Chola, Pallava, and Vijayanagara history, architectural marvels,
-                festival dates, and 6 hand-picked tourist spots within 40 km of every temple.
+              <p className="section-subtitle" style={{ marginTop: 8 }}>
+                Explore rich historical narratives, architectural wonders, annual festivals, and 24 curated regional sights within 40 km of each destination.
               </p>
             </div>
-            <Link to="/temples" className="btn btn-soft">
-              View All &amp; 24 Nearby Spots
+            <Link to="/destinations" className="btn btn-outline">
+              All Destinations &amp; Sights
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -292,15 +240,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ================= LOWEST-PRICE HOTELS STRIP ================= */}
-      <section
-        className="section"
-        style={{
-          background: 'linear-gradient(180deg, #F5ECD8 0%, #FBF8F5 100%)',
-          borderTop: '1px solid #EDDAB0',
-          borderBottom: '1px solid #EDE9E5',
-        }}
-      >
+      {/* ================= POPULAR TRAVEL EXPERIENCES ================= */}
+      <section className="section bg-sand">
         <div className="container">
           <div
             style={{
@@ -309,34 +250,118 @@ export const HomePage: React.FC = () => {
               alignItems: 'flex-end',
               flexWrap: 'wrap',
               gap: 16,
-              marginBottom: 28,
+              marginBottom: 34,
             }}
           >
             <div>
-              <span className="eyebrow eyebrow-gold">Sorted Lowest Price → Highest</span>
-              <h2 className="section-title" style={{ marginTop: 10 }}>
-                Lowest-Price Verified Stays in Each Temple City
+              <span className="eyebrow eyebrow-gold">Signature Experiences</span>
+              <h2 className="section-title" style={{ marginTop: 12 }}>
+                Travel Deeper Than Sightseeing
               </h2>
-              <p className="section-subtitle" style={{ marginTop: 6 }}>
-                Compare 28 curated stays across Agoda, Booking.com, MakeMyTrip, Goibibo &amp; Expedia —
-                always showing the lowest verified nightly rate first, with boutique and luxury options right alongside.
+              <p className="section-subtitle" style={{ marginTop: 8 }}>
+                Hand-crafted cultural, culinary, wildlife, artisan, and coastal journeys paced thoughtfully for international guests.
               </p>
             </div>
-            <Link to="/hotels" className="btn btn-primary">
-              Browse All 28 Hotels
+            <Link to="/experiences" className="btn btn-primary">
+              View All 10 Experiences
               <ArrowRight size={15} />
             </Link>
           </div>
 
-          <div className="grid-4">
-            {lowestHotels.map((hotel) => (
-              <HotelCard key={hotel.id} hotel={hotel} isLowestInView />
+          <div className="grid-3">
+            {featuredExperiences.map((exp) => (
+              <Link
+                key={exp.id}
+                to={`/experiences/${exp.slug}`}
+                className="card card-interactive"
+                style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+              >
+                <div className="img-zoom-wrap" style={{ aspectRatio: '16/10' }}>
+                  <img src={exp.image} alt={exp.title} loading="lazy" />
+                  <span className="badge badge-gold" style={{ position: 'absolute', top: 14, left: 14 }}>
+                    {exp.category}
+                  </span>
+                </div>
+                <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
+                  <div style={{ fontSize: 11.5, fontWeight: 600, color: '#7B5F35', letterSpacing: '0.04em' }}>
+                    {exp.region} • {exp.duration}
+                  </div>
+                  <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 21, fontWeight: 500, lineHeight: 1.25, color: '#1E1D1B' }}>
+                    {exp.title}
+                  </h3>
+                  <p style={{ fontSize: 13.5, color: '#43403B', lineHeight: 1.6 }}>
+                    {exp.shortDescription}
+                  </p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= ALL-IN-ONE PLATFORM VALUE ================= */}
+      {/* ================= SIX HIGHLIGHTS PILLARS (CULTURE, HERITAGE, WILDLIFE, FOOD, ADVENTURE, COAST) ================= */}
+      <section className="section">
+        <div className="container">
+          <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 42px' }}>
+            <span className="eyebrow">Travel Inspiration</span>
+            <h2 className="section-title" style={{ marginTop: 12 }}>
+              Every Facet of Southern India in One Journey
+            </h2>
+          </div>
+
+          <div className="grid-3">
+            {[
+              { icon: Landmark, title: 'Living Heritage & Architecture', text: 'Marvel at millennium-old interlocking granite towers, painted courtyards, and ancient stone inscriptions.' },
+              { icon: Flame, title: 'Spiritual Traditions & Festivals', text: 'Experience serene dusk oil-lamp ceremonies and vibrant seasonal festivals with respectful cultural context.' },
+              { icon: Utensils, title: 'Culinary & Filter-Coffee Trails', text: 'Savour banana-leaf vegetarian feasts, aromatic spices, and traditional brass-tumbler degree coffee.' },
+              { icon: Trees, title: 'Nature, Rivers & Wildlife', text: 'Balance heritage towns with misty Western Ghats forests, wild Asian elephants, and calm Kaveri riverbanks.' },
+              { icon: Waves, title: 'Coastline & Scenic Escapes', text: 'Unwind beside quiet Bay of Bengal dawns, historic shore shrines, and palm-lined coastal drives.' },
+              { icon: Camera, title: 'Village Life & Photography', text: 'Meet master bronze casters and silk weavers while capturing golden-hour moments without rushing.' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} style={{ padding: '24px 20px', borderTop: '2px solid #DFCCA8' }}>
+                  <Icon size={24} color="#1D3E33" strokeWidth={1.6} style={{ marginBottom: 14 }} />
+                  <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 21, fontWeight: 500, marginBottom: 8 }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ fontSize: 14, color: '#6C675F', lineHeight: 1.65 }}>{item.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= EDITORIAL PHOTO GALLERY ================= */}
+      <section className="section bg-sand">
+        <div className="container">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: 16,
+              marginBottom: 30,
+            }}
+          >
+            <div>
+              <span className="eyebrow eyebrow-gold">Editorial Visual Journal</span>
+              <h2 className="section-title" style={{ marginTop: 12 }}>
+                Moments From Across Tamil Nadu
+              </h2>
+              <p className="section-subtitle" style={{ marginTop: 6 }}>
+                Click any photograph to open the full-screen gallery viewer. All imagery is licensed and watermark-free.
+              </p>
+            </div>
+          </div>
+
+          <PhotoGallery items={PHOTO_GALLERY} />
+        </div>
+      </section>
+
+      {/* ================= WHY INTERNATIONAL TRAVELLERS TRUST US ================= */}
       <section className="section">
         <div className="container">
           <div
@@ -347,39 +372,29 @@ export const HomePage: React.FC = () => {
               overflow: 'hidden',
             }}
           >
-            <div style={{ position: 'relative', minHeight: 320 }}>
+            <div className="img-zoom-wrap" style={{ minHeight: 380 }}>
               <img
-                src="./images/temple-corridor.jpg"
-                alt="Carved granite corridor in a South Indian temple"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                src="./images/artisan-workshop.jpg"
+                alt="Traditional Tamil Nadu brass lamps and handloom silk in sunlit artisan studio"
+                loading="lazy"
               />
-              <span
-                className="badge badge-license"
-                style={{ position: 'absolute', bottom: 14, left: 14 }}
-              >
-                <ShieldCheck size={12} /> Royalty-Free Editorial Visual
-              </span>
             </div>
 
-            <div style={{ padding: '40px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
-              <span className="eyebrow">Why Choose Sacred TN</span>
-              <h2 className="section-title" style={{ fontSize: 32 }}>
-                From Visa Steps to Total Trip Budget — Zero Guesswork.
+            <div style={{ padding: '48px 42px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 18 }}>
+              <span className="eyebrow">Thoughtful Travel Assistance</span>
+              <h2 className="section-title" style={{ fontSize: 34 }}>
+                Travel With Calm, Clarity &amp; Local Expertise
               </h2>
-              <p style={{ fontSize: 15, color: '#55504C', lineHeight: 1.7 }}>
-                Most travelers bounce between 8 different websites to read temple history, figure out
-                India e-Visa rules, hunt for cheap hotels and flights, measure 40 km sightseeing distances,
-                and guess how many days they need. Sacred TN unifies every step in one transparent
-                platform — estimating your exact trip duration and complete cost for stays, flights,
-                guides, cabs, and visas before you book a single ticket.
+              <p style={{ fontSize: 15, color: '#43403B', lineHeight: 1.78 }}>
+                Exploring India for the first time should feel inspiring and effortless. Our platform brings together authentic destination storytelling, step-by-step India e-Visa guidance, interactive Google Maps routes, international flight discovery, and an honest itinerary estimator — supported by English-speaking local travel specialists who respond personally to every enquiry.
               </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 6 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 6 }}>
                 <Link to="/about" className="btn btn-primary">
-                  <Compass size={16} /> Read Our Story
+                  <Compass size={16} /> Our Philosophy
                 </Link>
-                <Link to="/contact" className="btn btn-outline">
-                  <Headphones size={16} /> Book Certified Guide
+                <Link to="/visa" className="btn btn-outline">
+                  <FileCheck2 size={16} /> India e-Visa Guide
                 </Link>
               </div>
             </div>
@@ -387,44 +402,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ================= BOTTOM CTA ================= */}
+      {/* ================= TRAVEL ENQUIRY CALL TO ACTION ================= */}
       <section className="container">
         <div
+          className="bg-forest"
           style={{
-            borderRadius: 24,
-            background: 'linear-gradient(125deg, #3F004C 0%, #600D70 55%, #811994 100%)',
-            padding: '44px 36px',
-            color: '#FFFFFF',
+            borderRadius: 20,
+            padding: '54px 42px',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 24,
-            boxShadow: '0 14px 34px rgba(63,0,76,0.22)',
+            gap: 28,
+            border: '1px solid rgba(198,164,109,0.28)',
           }}
         >
-          <div style={{ maxWidth: 600 }}>
-            <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#E4C887', marginBottom: 8 }}>
-              Ready to Build Your Pilgrimage?
-            </div>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 30, fontWeight: 600, lineHeight: 1.2 }}>
-              See Exactly How Many Days &amp; Budget Your Trip Needs
+          <div style={{ maxWidth: 620 }}>
+            <span className="eyebrow eyebrow-light" style={{ marginBottom: 12 }}>
+              Begin Your Journey
+            </span>
+            <h2 className="section-title section-title-light" style={{ fontSize: 'clamp(28px, 3vw, 38px)' }}>
+              Ready to Design Your South India Itinerary?
             </h2>
-            <p style={{ fontSize: 14.5, color: '#EAE1EB', marginTop: 8 }}>
-              Select your temples, nearby 40 km spots, lowest-price hotels, and flights — our planner calculates everything automatically.
+            <p style={{ fontSize: 15.5, color: '#D6CEC1', marginTop: 10, lineHeight: 1.68 }}>
+              Tell us your travel period, interests, and group size. Our team will follow up personally with route advice, cultural insights, and guided touring assistance.
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <Link to="/planner" className="btn btn-gold btn-lg">
-              Launch Trip Planner
+            <Link to="/contact" className="btn btn-gold btn-lg">
+              Send Travel Enquiry
               <ArrowRight size={17} />
             </Link>
-            <Link
-              to="/visa"
-              className="btn btn-lg"
-              style={{ background: 'rgba(255,255,255,0.14)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.3)' }}
-            >
-              India Visa Steps
+            <Link to="/planner" className="btn btn-outline-light btn-lg">
+              <MapPin size={16} />
+              Plan Itinerary
             </Link>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import { Compass, ShieldCheck, Mail, Phone, MapPin, Globe } from 'lucide-react';
 import { TEMPLES } from '../data/temples';
 
 export const Footer: React.FC = () => {
@@ -11,39 +11,40 @@ export const Footer: React.FC = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: 36,
-            paddingBottom: 36,
+            gap: 40,
+            paddingBottom: 42,
             borderBottom: '1px solid rgba(255,255,255,0.12)',
           }}
         >
-          {/* Brand column */}
+          {/* Company introduction */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginBottom: 16 }}>
               <div
                 style={{
                   width: 38,
                   height: 38,
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, #A226B8, #50065E)',
+                  borderRadius: 10,
+                  background: '#1D3E33',
+                  border: '1px solid rgba(198,164,109,0.45)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#E4C887',
+                  color: '#C6A46D',
                 }}
               >
-                <Compass size={21} />
+                <Compass size={20} strokeWidth={1.8} />
               </div>
               <div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 19, fontWeight: 700, color: '#FFFFFF' }}>
-                  Sacred TN
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 19, fontWeight: 600, color: '#FFFFFF' }}>
+                  Discover Tamil Nadu
                 </div>
-                <div style={{ fontSize: 10, letterSpacing: '0.1em', color: '#E4C887', textTransform: 'uppercase' }}>
-                  Tamil Nadu Temple Circuit
+                <div style={{ fontSize: 9.5, letterSpacing: '0.16em', color: '#C6A46D', textTransform: 'uppercase' }}>
+                  India Heritage &amp; Journeys
                 </div>
               </div>
             </div>
-            <p style={{ fontSize: 13.5, color: '#D3CECA', lineHeight: 1.65, marginBottom: 16 }}>
-              Your complete, end-to-end pilgrim &amp; heritage travel companion — from India e-Visa steps and lowest-price flights &amp; stays to temple histories, 40 km discovery, and instant trip budget estimation.
+            <p style={{ fontSize: 13.5, color: '#CBC2B3', lineHeight: 1.7, marginBottom: 18 }}>
+              An independent tourism and travel discovery platform welcoming international visitors to explore southern India’s extraordinary architecture, living culture, culinary heritage, wildlife, and sacred landscapes.
             </p>
             <div
               style={{
@@ -52,72 +53,78 @@ export const Footer: React.FC = () => {
                 gap: 6,
                 fontSize: 11.5,
                 padding: '6px 12px',
-                borderRadius: 999,
-                background: 'rgba(228, 200, 135, 0.14)',
-                color: '#E4C887',
-                border: '1px solid rgba(228, 200, 135, 0.3)',
+                borderRadius: 4,
+                background: 'rgba(198, 164, 109, 0.14)',
+                color: '#DFCCA8',
+                border: '1px solid rgba(198, 164, 109, 0.32)',
               }}
             >
               <ShieldCheck size={14} />
-              100% Licensed, Royalty-Free Photography
+              Licensed, Watermark-Free Photography
             </div>
           </div>
 
-          {/* Four Sacred Temples */}
+          {/* Quick links */}
           <div>
-            <h4 style={{ fontSize: 13, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#E4C887', marginBottom: 14 }}>
-              Sacred Temples
+            <h4 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#C6A46D', marginBottom: 16 }}>
+              Explore
             </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 9 }}>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <li><Link to="/" className="footer-link">Home</Link></li>
+              <li><Link to="/destinations" className="footer-link">Destinations</Link></li>
+              <li><Link to="/experiences" className="footer-link">Travel Experiences</Link></li>
+              <li><Link to="/visa" className="footer-link">India e-Visa Guide</Link></li>
+              <li><Link to="/flights" className="footer-link">Flight Discovery</Link></li>
+              <li><Link to="/map" className="footer-link">Interactive Route Map</Link></li>
+              <li><Link to="/planner" className="footer-link">Itinerary &amp; Budget Estimator</Link></li>
+              <li><Link to="/about" className="footer-link">About Us</Link></li>
+            </ul>
+          </div>
+
+          {/* Popular Destinations */}
+          <div>
+            <h4 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#C6A46D', marginBottom: 16 }}>
+              Popular Destinations
+            </h4>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {TEMPLES.map((t) => (
                 <li key={t.id}>
-                  <Link to={`/temples/${t.id}`} className="footer-link">
-                    {t.city} — {t.alternateName.split('/')[0].trim()}
+                  <Link to={`/destinations/${t.id}`} className="footer-link">
+                    {t.city} — {t.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Planning Tools */}
+          {/* Contact & Social */}
           <div>
-            <h4 style={{ fontSize: 13, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#E4C887', marginBottom: 14 }}>
-              Plan &amp; Book
+            <h4 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#C6A46D', marginBottom: 16 }}>
+              International Travel Desk
             </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 9 }}>
-              <li><Link to="/hotels" className="footer-link">Hotels (Lowest Price First)</Link></li>
-              <li><Link to="/flights" className="footer-link">Flight Search &amp; Fares</Link></li>
-              <li><Link to="/visa" className="footer-link">India Tourist Visa Steps</Link></li>
-              <li><Link to="/planner" className="footer-link">Trip Planner &amp; Budget Estimator</Link></li>
-              <li><Link to="/map" className="footer-link">Google Maps Route Circuit</Link></li>
-              <li><Link to="/about" className="footer-link">About &amp; Why Choose Us</Link></li>
-            </ul>
-          </div>
-
-          {/* Contact slot — left intentionally editable for client */}
-          <div>
-            <h4 style={{ fontSize: 13, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#E4C887', marginBottom: 14 }}>
-              Guide &amp; Client Contact
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, fontSize: 13.5, color: '#EDE9E5' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13.5, color: '#E7E0D4' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <Phone size={15} color="#E4C887" />
-                <span>+91 [Your Phone Number Here]</span>
+                <Phone size={15} color="#C6A46D" />
+                <span>+91 [Your Phone Number]</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <Mail size={15} color="#E4C887" />
-                <span>[your-email@domain.com]</span>
+                <Mail size={15} color="#C6A46D" />
+                <span>[enquiries@yourdomain.com]</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 9 }}>
-                <MapPin size={15} color="#E4C887" style={{ flexShrink: 0, marginTop: 3 }} />
-                <span>[Client Office Address], Tamil Nadu, India</span>
+                <MapPin size={15} color="#C6A46D" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>[Office Address], Tamil Nadu, India</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                <Globe size={15} color="#C6A46D" />
+                <span>Instagram • YouTube • Facebook</span>
               </div>
               <Link
                 to="/contact"
                 className="btn btn-gold btn-sm"
-                style={{ alignSelf: 'flex-start', marginTop: 6 }}
+                style={{ alignSelf: 'flex-start', marginTop: 8 }}
               >
-                Book a Guide / Send Query
+                Send Travel Enquiry
               </Link>
             </div>
           </div>
@@ -129,18 +136,24 @@ export const Footer: React.FC = () => {
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: 12,
-            paddingTop: 22,
+            gap: 14,
+            paddingTop: 24,
             fontSize: 12,
-            color: '#AAA49F',
+            color: '#A9A092',
           }}
         >
-          <span>
-            © {new Date().getFullYear()} Sacred Tamil Nadu Heritage Travel Portal. Prepared for Client Delivery.
-          </span>
-          <span>
-            Prices shown are reference fares (Lowest → Highest) with live deep links to partner booking platforms.
-          </span>
+          <span>© {new Date().getFullYear()} Discover Tamil Nadu. All rights reserved.</span>
+          <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
+            <Link to="/privacy" className="footer-link" style={{ fontSize: 12 }}>
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="footer-link" style={{ fontSize: 12 }}>
+              Terms &amp; Conditions
+            </Link>
+            <Link to="/contact" className="footer-link" style={{ fontSize: 12 }}>
+              Contact Us
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

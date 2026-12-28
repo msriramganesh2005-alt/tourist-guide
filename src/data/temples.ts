@@ -121,7 +121,7 @@ export const TEMPLES: Temple[] = [
         timings: '6:00 AM – 8:00 PM',
         description: 'Peaceful tree-shaded spiritual retreat honoring the revered 19th-century mystic saint Sri Seshadri Swamigal, just steps from Ramana Ashram.',
         coordinates: { lat: 12.2175, lng: 79.0574 },
-        image: './images/heritage-stay.jpg',
+        image: './images/artisan-workshop.jpg',
         highlights: ['Quiet Courtyard', 'Banyan Meditation Spot', 'Historic Samadhi Shrine'],
       },
       {
@@ -262,7 +262,7 @@ export const TEMPLES: Temple[] = [
         timings: '9:00 AM – 6:00 PM',
         description: 'Sprawling 16th-century royal palace complex housing world-renowned Chola bronze sculptures, the ornate Durbar Hall, and the iconic Bell Tower.',
         coordinates: { lat: 10.7911, lng: 79.1365 },
-        image: './images/heritage-stay.jpg',
+        image: './images/artisan-workshop.jpg',
         highlights: ['World-Class Chola Bronzes', 'Painted Durbar Hall', 'Royal Bell Tower'],
       },
       {
@@ -678,7 +678,7 @@ export const TEMPLES: Temple[] = [
         timings: '6:00 AM – 12:30 PM, 4:00 PM – 8:30 PM',
         description: 'Explore traditional lost-wax Chola bronze sculpting workshops at Swamimalai and the famed Navagraha Rahu shrine at Thirunageswaram.',
         coordinates: { lat: 10.9612, lng: 79.4310 },
-        image: './images/heritage-stay.jpg',
+        image: './images/artisan-workshop.jpg',
         highlights: ['Navagraha Heritage Site', 'Master Bronze Artisans', 'Traditional Silk Weaving'],
       },
     ],

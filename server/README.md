@@ -1,27 +1,15 @@
-# Enabling Real-Time Live Flights & Hotels (Amadeus Free Tier)
+# Travel API Proxy (Flights & Enquiries)
 
-This app includes a **zero-dependency Node 22+ backend proxy** (`server/index.mjs`) that connects safely to **Amadeus Self-Service APIs** for live, date-specific flight offers and hotel rates.
+This project includes a zero-dependency Node 22+ backend proxy (`server/index.mjs`) providing:
 
-## 2-Minute Setup
+- `GET /api/health` — checks server and Amadeus flight API status
+- `GET /api/flights?from=...&to=...&date=...&adults=...` — fetches live Amadeus flight offers sorted lowest to highest
+- `POST /api/enquiries` — validates and logs travel enquiries from the Contact Us page
 
-1. Create a free developer account at [https://developers.amadeus.com](https://developers.amadeus.com)
-2. Create an app in your dashboard to get your:
-   - `AMADEUS_CLIENT_ID`
-   - `AMADEUS_CLIENT_SECRET`
-3. Copy `.env.example` to `.env` in `d:\tourist`:
-   ```env
-   VITE_TRAVEL_API_PROXY=http://localhost:8787/api
-   AMADEUS_CLIENT_ID=paste_your_client_id
-   AMADEUS_CLIENT_SECRET=paste_your_client_secret
-   AMADEUS_BASE_URL=https://test.api.amadeus.com
-   ```
-   *(Switch `AMADEUS_BASE_URL` to `https://api.amadeus.com` when approved for production.)*
-4. Run the proxy server in one terminal:
-   ```powershell
-   npm run server
-   ```
-5. Run (or restart) the frontend in another terminal:
-   ```powershell
-   npm run dev
-   ```
-6. Open `http://localhost:8787/api/health` to confirm `"configured": true`. Once active, changing departure dates or check-in/check-out dates in the web app fetches **real live airlines, schedules, and prices** sorted lowest → highest!
+## Setup for Live Flight Data
+
+1. Create a free developer account at [https://developers.amadeus.com](https://developers.amadeus.com).
+2. Copy `.env.example` to `.env` and add `AMADEUS_CLIENT_ID`, `AMADEUS_CLIENT_SECRET`, and `VITE_TRAVEL_API_PROXY=http://localhost:8787/api`.
+3. Run `npm run server` alongside `npm run dev`.
+
+*(All hotel and accommodation booking endpoints have been permanently removed — this is strictly a tourism and travel discovery platform.)*

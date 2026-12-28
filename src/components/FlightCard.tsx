@@ -26,7 +26,7 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, isLowestInView }
       className="card card-interactive"
       style={{
         padding: '18px 20px',
-        borderColor: isSelected ? '#A226B8' : isLowestInView ? '#7CA488' : undefined,
+        borderColor: isSelected ? '#1D3E33' : isLowestInView ? '#386857' : undefined,
       }}
     >
       <div
@@ -45,14 +45,14 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, isLowestInView }
               width: 44,
               height: 44,
               borderRadius: 12,
-              background: flight.type === 'International' ? '#FDF0FF' : '#F9F5ED',
-              border: `1px solid ${flight.type === 'International' ? '#DFB2E7' : '#EDDAB0'}`,
+              background: flight.type === 'International' ? '#EDF2EF' : '#F6EFE3',
+              border: `1px solid ${flight.type === 'International' ? '#C4D2CC' : '#DFCCA8'}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 700,
               fontSize: 13,
-              color: flight.type === 'International' ? '#50065E' : '#6E5729',
+              color: flight.type === 'International' ? '#142C24' : '#5E4826',
               flexShrink: 0,
             }}
           >
@@ -69,7 +69,7 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, isLowestInView }
                   <BadgePercent size={10} /> Lowest Fare
                 </span>
               )}
-              <span className="badge badge-plum" style={{ fontSize: 10 }}>
+              <span className="badge badge-forest" style={{ fontSize: 10 }}>
                 {flight.type}
               </span>
               <span
@@ -87,16 +87,16 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, isLowestInView }
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <div>
               <div style={{ fontSize: 20, fontWeight: 700, color: '#282524' }}>{flight.departureTime}</div>
-              <div style={{ fontSize: 12.5, fontWeight: 600, color: '#50065E' }}>{flight.fromCode}</div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: '#142C24' }}>{flight.fromCode}</div>
               <div style={{ fontSize: 11.5, color: '#736C67' }}>{flight.fromCity}</div>
             </div>
 
             <div style={{ flex: 1, textAlign: 'center' }}>
               <div style={{ fontSize: 11.5, color: '#736C67', marginBottom: 4 }}>{flight.duration}</div>
-              <div style={{ position: 'relative', height: 2, background: '#DFB2E7', margin: '0 8px' }}>
+              <div style={{ position: 'relative', height: 2, background: '#C4D2CC', margin: '0 8px' }}>
                 <Plane
                   size={15}
-                  color="#811994"
+                  color="#1D3E33"
                   style={{
                     position: 'absolute',
                     top: '50%',
@@ -115,7 +115,7 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, isLowestInView }
 
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: 20, fontWeight: 700, color: '#282524' }}>{flight.arrivalTime}</div>
-              <div style={{ fontSize: 12.5, fontWeight: 600, color: '#50065E' }}>{flight.toCode}</div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: '#142C24' }}>{flight.toCode}</div>
               <div style={{ fontSize: 11.5, color: '#736C67' }}>{flight.toCity.split(' ')[0]}</div>
             </div>
           </div>
@@ -195,7 +195,7 @@ export const FlightCard: React.FC<FlightCardProps> = ({ flight, isLowestInView }
         }}
       >
         <span style={{ fontSize: 12, color: '#55504C' }}>
-          <strong style={{ color: '#50065E' }}>Concierge Note:</strong> Pick this option and our team handles ticketing &amp; airport pickup • <strong style={{ color: '#976D2F' }}>{flight.seatsLeft} seats est.</strong>
+          <strong style={{ color: '#142C24' }}>Note:</strong> Select this flight as a reference for your itinerary estimate • <strong style={{ color: '#7B5F35' }}>{flight.seatsLeft} seats est.</strong>
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
           <span style={{ fontSize: 11, color: '#736C67' }}>Verify fare:</span>

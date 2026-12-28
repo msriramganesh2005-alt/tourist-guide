@@ -2,6 +2,47 @@ export type TempleId = 'tiruvannamalai' | 'thanjavur' | 'trichy' | 'kumbakonam';
 
 export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'INR';
 
+export type ExperienceCategory =
+  | 'Cultural & Heritage'
+  | 'Historical Monuments'
+  | 'Spiritual Journeys'
+  | 'Food & Culinary'
+  | 'Nature & Wildlife'
+  | 'Village & Crafts'
+  | 'Photography'
+  | 'Coastal & Beaches'
+  | 'Hill Stations'
+  | 'Adventure & Trails';
+
+export interface TravelExperience {
+  id: string;
+  slug: string;
+  title: string;
+  category: ExperienceCategory;
+  region: string;
+  duration: string;
+  bestSeason: string;
+  difficulty: 'Relaxed' | 'Moderate' | 'Active';
+  shortDescription: string;
+  story: string[];
+  image: string;
+  gallery: string[];
+  highlights: string[];
+  includedInEnquiry: string[];
+  etiquetteTips: string[];
+  relatedTempleId?: TempleId;
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  location: string;
+  category: string;
+  image: string;
+  caption: string;
+  featured?: boolean;
+}
+
 export interface NearbySpot {
   id: string;
   templeId: TempleId;
@@ -57,38 +98,6 @@ export interface Temple {
   nearbySpots: NearbySpot[];
 }
 
-export type BookingProviderName = 'Booking.com' | 'Agoda' | 'MakeMyTrip' | 'Goibibo' | 'Expedia';
-
-export interface ProviderOffer {
-  provider: BookingProviderName;
-  pricePerNightINR: number;
-  freeCancellation: boolean;
-  breakfastIncluded: boolean;
-  url: string;
-}
-
-export interface Hotel {
-  id: string;
-  cityId: TempleId;
-  cityName: string;
-  name: string;
-  tier: 'Budget' | 'Economy' | 'Mid-Range' | 'Heritage Boutique' | 'Luxury';
-  stars: number;
-  guestRating: number;
-  reviewCount: number;
-  distanceToTempleKm: number;
-  address: string;
-  coordinates: { lat: number; lng: number };
-  lowestPriceINR: number;
-  originalPriceINR: number;
-  amenities: string[];
-  roomType: string;
-  image: string;
-  description: string;
-  providerOffers: ProviderOffer[];
-  dataSource: 'curated-api' | 'live-amadeus';
-}
-
 export interface FlightOffer {
   id: string;
   airline: string;
@@ -131,7 +140,6 @@ export interface VisaStep {
 export interface ConciergeServices {
   visaAssistance: boolean;
   airportMeetGreet: boolean;
-  hotelBookingManaged: boolean;
   flightBookingManaged: boolean;
   simAndForex: boolean;
   darshanSupport: boolean;
@@ -140,11 +148,10 @@ export interface ConciergeServices {
 export interface TripPlanState {
   templeIds: TempleId[];
   spotIds: string[];
-  selectedHotelIdsByCity: Partial<Record<TempleId, string>>;
+  experienceIds: string[];
   selectedFlightId: string | null;
   selectedFlightSnapshot?: FlightOffer | null;
   travelers: number;
-  rooms: number;
   pace: 'Relaxed' | 'Balanced' | 'Express';
   includeGuide: boolean;
   includeVisaFee: boolean;
