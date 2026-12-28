@@ -32,7 +32,7 @@ export const ExperiencesPage: React.FC = () => {
             Authentic Indian Experiences, Unhurried &amp; Deeply Personal
           </h1>
           <p className="section-subtitle" style={{ marginTop: 12 }}>
-            From thousand-year-old granite architecture and twilight lamp rituals to banana-leaf culinary walks, village bronze workshops, wild elephant reserves, and serene coastal dawns.
+            From thousand-year-old granite architecture and twilight lamp rituals to banana-leaf culinary walks, village bronze workshops, nearby bird &amp; peacock sanctuaries, and serene coastal dawns.
           </p>
         </div>
       </section>

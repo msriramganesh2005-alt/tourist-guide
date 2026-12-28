@@ -319,7 +319,7 @@ export const HomePage: React.FC = () => {
               { icon: Landmark, title: 'Living Heritage & Architecture', text: 'Marvel at millennium-old interlocking granite towers, painted courtyards, and ancient stone inscriptions.' },
               { icon: Flame, title: 'Spiritual Traditions & Festivals', text: 'Experience serene dusk oil-lamp ceremonies and vibrant seasonal festivals with respectful cultural context.' },
               { icon: Utensils, title: 'Culinary & Filter-Coffee Trails', text: 'Savour banana-leaf vegetarian feasts, aromatic spices, and traditional brass-tumbler degree coffee.' },
-              { icon: Trees, title: 'Nature, Rivers & Wildlife', text: 'Balance heritage towns with misty Western Ghats forests, wild Asian elephants, and calm Kaveri riverbanks.' },
+              { icon: Trees, title: 'Nature, Rivers & Sanctuaries', text: 'Pair heritage cities with Vaduvur Bird Sanctuary (22 km), Viralimalai peacock hills (35 km), and calm Kaveri riverbanks.' },
               { icon: Waves, title: 'Coastline & Scenic Escapes', text: 'Unwind beside quiet Bay of Bengal dawns, historic shore shrines, and palm-lined coastal drives.' },
               { icon: Camera, title: 'Village Life & Photography', text: 'Meet master bronze casters and silk weavers while capturing golden-hour moments without rushing.' },
             ].map((item) => {
