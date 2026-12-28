@@ -134,7 +134,7 @@ export const EXPERIENCES: TravelExperience[] = [
       'Guided by a local culinary host, you will visit hygienic, hand-picked eateries, understand everyday spices, customize spice levels to suit your palate, and enjoy a memorable vegetarian feast.',
     ],
     image: './images/culinary-feast.jpg',
-    gallery: ['./images/culinary-feast.jpg', './images/artisan-workshop.jpg', './images/kumbakonam.jpg'],
+    gallery: ['./images/culinary-feast.jpg', './images/filter-coffee.jpg', './images/dosa-idli-breakfast.jpg'],
     highlights: [
       'Traditional vegetarian banana-leaf lunch',
       'Live brass-tumbler filter coffee brewing demonstration',
@@ -167,8 +167,8 @@ export const EXPERIENCES: TravelExperience[] = [
       'Within a short, easy drive of our four main heritage cities lie peaceful pockets of wildlife and green calm. Just 22 km from Thanjavur, Vaduvur Bird Sanctuary attracts flocks of migratory herons, pelicans, ibis, and kingfishers around a tranquil lotus-rimmed lake each winter.',
       'Closer to Trichy (35.6 km), Viralimalai’s scenic granite hillock hosts hundreds of wild peacocks gliding effortlessly across ancient stone steps — and near Tiruvannamalai (34.5 km), the tree-lined Sathanur Dam gardens offer serene dusk reservoir views.',
     ],
-    image: './images/kaveri-dam.jpg',
-    gallery: ['./images/kaveri-dam.jpg', './images/tiruvannamalai.jpg', './images/hero-banner.jpg'],
+    image: './images/vaduvur-birds.jpg',
+    gallery: ['./images/vaduvur-birds.jpg', './images/viralimalai-peacocks.jpg', './images/kaveri-dam.jpg'],
     highlights: [
       'Vaduvur Bird Sanctuary — just 22 km from Thanjavur',
       'Viralimalai Peacock Sanctuary — 35.6 km from Trichy',
@@ -332,7 +332,7 @@ export const EXPERIENCES: TravelExperience[] = [
       'Every trail is paced safely with early starts, hydration stops, and experienced local companions.',
     ],
     image: './images/tiruvannamalai.jpg',
-    gallery: ['./images/tiruvannamalai.jpg', './images/kaveri-dam.jpg', './images/hero-banner.jpg'],
+    gallery: ['./images/tiruvannamalai.jpg', './images/viralimalai-peacocks.jpg', './images/kaveri-dam.jpg'],
     highlights: [
       'Guided dawn climbs with sweeping valley panoramas',
       'Shaded rocky trails & peacock sanctuary vistas',

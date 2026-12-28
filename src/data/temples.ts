@@ -121,7 +121,7 @@ export const TEMPLES: Temple[] = [
         timings: '6:00 AM – 8:00 PM',
         description: 'Peaceful tree-shaded spiritual retreat honoring the revered 19th-century mystic saint Sri Seshadri Swamigal, just steps from Ramana Ashram.',
         coordinates: { lat: 12.2175, lng: 79.0574 },
-        image: './images/artisan-workshop.jpg',
+        image: './images/festival-lamps.jpg',
         highlights: ['Quiet Courtyard', 'Banyan Meditation Spot', 'Historic Samadhi Shrine'],
       },
       {
@@ -262,7 +262,7 @@ export const TEMPLES: Temple[] = [
         timings: '9:00 AM – 6:00 PM',
         description: 'Sprawling 16th-century royal palace complex housing world-renowned Chola bronze sculptures, the ornate Durbar Hall, and the iconic Bell Tower.',
         coordinates: { lat: 10.7911, lng: 79.1365 },
-        image: './images/artisan-workshop.jpg',
+        image: './images/temple-corridor.jpg',
         highlights: ['World-Class Chola Bronzes', 'Painted Durbar Hall', 'Royal Bell Tower'],
       },
       {
@@ -507,7 +507,7 @@ export const TEMPLES: Temple[] = [
         timings: '6:00 AM – 12:30 PM, 4:00 PM – 8:00 PM',
         description: 'Charming hilltop shrine reached by 207 stone steps surrounded by wild peacocks wandering freely across peaceful granite ridges.',
         coordinates: { lat: 10.6010, lng: 78.5446 },
-        image: './images/hero-banner.jpg',
+        image: './images/viralimalai-peacocks.jpg',
         highlights: ['Free-Roaming Peacocks', 'Quiet Hilltop Shrine', 'Rural Countryside Drive'],
       },
     ],

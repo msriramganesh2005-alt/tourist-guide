@@ -205,7 +205,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Morning or 4:30 PM',
     description:
       'Famous nationwide — freshly roasted Arabica coffee decoction frothed high between a gleaming brass tumbler and dabarah using rich farm milk.',
-    image: './images/culinary-feast.jpg',
+    image: './images/filter-coffee.jpg',
   },
   {
     name: 'Kumbakonam Kadappa',
@@ -215,7 +215,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Breakfast',
     description:
       'A signature creamy lentil, potato, and freshly ground coconut gravy flavored delicately with fennel and star anise — paired with fluffy idli or crisp dosa.',
-    image: './images/culinary-feast.jpg',
+    image: './images/dosa-idli-breakfast.jpg',
   },
   {
     name: 'Traditional Banana-Leaf Sadhya',
@@ -235,7 +235,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Festival Snack',
     description:
       'Heritage doughnut-like festival sweet made from fermented rice flour, dark palm jaggery, cardamom, and toasted sesame — crisp outside and warmly chewy inside.',
-    image: './images/artisan-workshop.jpg',
+    image: './images/south-indian-sweets.jpg',
   },
 
   // THANJAVUR
@@ -247,7 +247,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Afternoon Treat',
     description:
       'A royal golden dessert invented along the Kaveri banks near Thanjavur — silky slow-cooked yellow moong lentils, fragrant ghee, saffron, and roasted cashews.',
-    image: './images/culinary-feast.jpg',
+    image: './images/south-indian-sweets.jpg',
   },
   {
     name: 'Thanjavur Thavala Adai',
@@ -257,7 +257,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Evening Tiffin',
     description:
       'A crispy, thick heirloom savoury pancake made from stone-ground rice, lentils, grated coconut, and gentle pepper — served hot with cooling coconut chutney.',
-    image: './images/culinary-feast.jpg',
+    image: './images/dosa-idli-breakfast.jpg',
   },
   {
     name: 'Kaveri Delta Lemon & Tamarind Rice',
@@ -267,7 +267,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Midday Meal',
     description:
       'Sun-bright heritage rice dishes tossed with roasted peanuts, curry leaves, turmeric, and toasted mustard seeds — naturally gluten-free and traveller-friendly.',
-    image: './images/culinary-feast.jpg',
+    image: './images/tamarind-lemon-rice.jpg',
   },
   {
     name: 'Elaneer Payasam (Tender Coconut Dessert)',
@@ -277,7 +277,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Chilled Dessert',
     description:
       'Refreshing velvety chilled dessert blended from silky young coconut pulp, sweet coconut water, milk, and a whisper of cardamom — beloved after warm sightseeing.',
-    image: './images/coromandel-coast.jpg',
+    image: './images/neer-mor-drinks.jpg',
   },
 
   // TRICHY / SRIRANGAM
@@ -289,7 +289,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Morning / Lunch',
     description:
       'Iconic sacred tamarind rice infused with aged tamarind, roasted fenugreek, black sesame, and crunchy peanuts — deeply aromatic and balanced.',
-    image: './images/trichy.jpg',
+    image: './images/tamarind-lemon-rice.jpg',
   },
   {
     name: 'Manapparai Murukku',
@@ -299,7 +299,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Afternoon Crunch',
     description:
       'Light, airy hand-twisted spiral rice crackers famed across southern India for their unmistakable crispness and subtle cumin aroma — ideal road-trip snack.',
-    image: './images/culinary-feast.jpg',
+    image: './images/tamarind-lemon-rice.jpg',
   },
   {
     name: 'Sakkarai Pongal (Sweet Jaggery Rice)',
@@ -309,7 +309,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Morning Offering',
     description:
       'Comforting warm rice and moong dal simmered in rich organic jaggery, pure ghee, plump raisins, edible camphor, and golden cashews.',
-    image: './images/festival-lamps.jpg',
+    image: './images/south-indian-sweets.jpg',
   },
   {
     name: 'Crispy Ghee Roast Dosa & Mini Idli',
@@ -319,7 +319,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Breakfast / Dinner',
     description:
       'Paper-thin golden fermented rice crepe drizzled with clarified butter, paired with bite-sized steamed rice cakes soaking in mild, fragrant lentil broth.',
-    image: './images/culinary-feast.jpg',
+    image: './images/dosa-idli-breakfast.jpg',
   },
 
   // TIRUVANNAMALAI
@@ -331,7 +331,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Early Morning',
     description:
       'Nourishing slow-steamed finger-millet dishes served across peaceful ashram-lane cafés alongside fresh tropical fruit bowls and herbal ginger tea.',
-    image: './images/tiruvannamalai.jpg',
+    image: './images/dosa-idli-breakfast.jpg',
   },
   {
     name: 'Millet Pongal & Fresh Coconut Chutney',
@@ -341,7 +341,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Breakfast',
     description:
       'A soothing savoury porridge of golden moong lentils, whole black peppercorns, cumin, and curry leaves — gentle, warming, and ideal before a morning walk.',
-    image: './images/culinary-feast.jpg',
+    image: './images/dosa-idli-breakfast.jpg',
   },
   {
     name: 'Neer Mor (Spiced Cooling Buttermilk)',
@@ -351,7 +351,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Midday Refreshment',
     description:
       'Chilled traditional whisked yogurt drink lightened with water, grated ginger, fresh coriander, and lime — Tamil Nadu’s classic natural hydrator.',
-    image: './images/kaveri-dam.jpg',
+    image: './images/neer-mor-drinks.jpg',
   },
   {
     name: 'Rose Milk & Fresh Sugarcane Juice',
@@ -361,7 +361,7 @@ export const FAMOUS_FOODS: FamousFoodItem[] = [
     bestTime: 'Late Afternoon',
     description:
       'Cooling floral chilled milk and freshly pressed ginger-lime sugarcane juice enjoyed around quiet bazaar lanes after dusk lamp ceremonies.',
-    image: './images/festival-lamps.jpg',
+    image: './images/neer-mor-drinks.jpg',
   },
 ];
 
