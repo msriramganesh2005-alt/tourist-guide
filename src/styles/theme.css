@@ -795,3 +795,49 @@ img { display: block; max-width: 100%; }
 ::-webkit-scrollbar-track { background: var(--bg-page); }
 ::-webkit-scrollbar-thumb { background: #C8BFB1; border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: #A99E8D; }
+
+/* Extra Mobile Phone Polish (<= 640px / 360px small screens) */
+@media (max-width: 640px) {
+  :root { --header-height: 66px; }
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  .top-strip { font-size: 11px; padding: 6px 12px; line-height: 1.4; }
+  .header-inner { gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+  .brand-name { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 8.5px; letter-spacing: 0.1em; }
+  .currency-select { height: 34px; padding: 0 6px; font-size: 11px; }
+  .plan-pill { height: 34px; padding: 0 10px; gap: 5px; }
+  .mobile-menu-btn { width: 34px; height: 34px; }
+  .btn-lg { padding: 13px 20px; font-size: 13.5px; width: 100%; }
+  .toast { left: 14px; right: 14px; bottom: 14px; font-size: 12.5px; }
+  .tab-bar { width: 100%; }
+  .tab-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 12px; }
+}
+
+@media (max-width: 400px) {
+  .brand-sub { display: none; }
+  .brand-name { font-size: 14.5px; }
+}
+
+@media (max-width: 768px) {
+  .card[style*="padding: 32px 34px"],
+  .card[style*="padding: 28px 32px"],
+  .card[style*="padding: 30px 34px"] {
+    padding: 22px 18px !important;
+  }
+  div[style*="padding: 48px 42px"],
+  div[style*="padding: 44px 40px"],
+  div[style*="padding: 54px 42px"],
+  div[style*="padding: 44px 36px"] {
+    padding: 28px 20px !important;
+  }
+  .contact-layout,
+  .planner-grid,
+  .detail-grid,
+  .exp-detail-grid,
+  .map-layout,
+  .visa-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
